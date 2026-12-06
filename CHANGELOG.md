@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-06
+
 ### Added
 
 - **MA Material Helper** — Added **Color Menu Creator**, a window that builds a color change menu from color variation Prefabs. Drop the Prefabs in, compare them on the outfit in the scene with an NDMF preview, `Swap` the outfit to the color you like, and create the menu.
