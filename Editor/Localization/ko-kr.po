@@ -42,6 +42,21 @@ msgstr "색상 배리에이션 Prefab을 선택하고 우클릭 → 'Copy Color 
 msgid "maMaterialHelper.guide.step2"
 msgstr "대상 의상을 선택하고 우클릭 → 'Create Color Menu' (1단계 이후에 메뉴에 표시됩니다)"
 
+msgid "maMaterialHelper.guide.creatorTitle"
+msgstr "Color Menu Creator로 만들기 (권장)"
+
+msgid "maMaterialHelper.guide.creatorStep1"
+msgstr "의상을 아바타 아래에 배치하고 우클릭 → 'Open Color Menu Creator...'"
+
+msgid "maMaterialHelper.guide.creatorStep2"
+msgstr "색상 배리에이션 Prefab을 드래그 앤 드롭하고 미리보기로 비교합니다. 마음에 드는 색상은 'Swap'으로 씬의 의상과 교체할 수 있습니다"
+
+msgid "maMaterialHelper.guide.creatorStep3"
+msgstr "'색상 변경 메뉴 만들기'를 클릭"
+
+msgid "maMaterialHelper.guide.quickTitle"
+msgstr "우클릭 메뉴만으로 만들기"
+
 msgid "maMaterialHelper.guide.statusNotCopied"
 msgstr "아직 색상 데이터가 복사되지 않았습니다. 1단계부터 시작해 주세요"
 
@@ -1018,3 +1033,250 @@ msgstr "{0}을(를) 새로 생성"
 
 msgid "componentCopier.otherSide.note.paired"
 msgstr "이전 적용에서 대응시킨 오브젝트"
+
+# ── Color Menu Creator ──
+
+msgid "colorMenuCreator.base"
+msgstr "베이스"
+
+msgid "colorMenuCreator.base.tooltip"
+msgstr "아바타 아래에 배치한 의상(씬의 Prefab 인스턴스). 색상 변경 메뉴가 여기에 만들어지고, 색상 미리보기도 여기에 표시됩니다."
+
+msgid "colorMenuCreator.base.hint"
+msgstr "아바타 아래에 배치한 의상의 Prefab 인스턴스를 지정하세요. 의상을 우클릭 → 'Open Color Menu Creator...'로도 지정할 수 있습니다."
+
+msgid "colorMenuCreator.base.notPrefabInstance"
+msgstr "씬의 Prefab 인스턴스(아바타 아래에 배치한 의상)를 지정하세요."
+
+msgid "colorMenuCreator.base.notInAvatar"
+msgstr "아바타 안에 있는 Prefab 인스턴스를 지정하세요."
+
+msgid "colorMenuCreator.base.nested"
+msgstr "이 의상은 다른 Prefab(아바타 Prefab 등)의 일부이므로 Swap을 사용할 수 없습니다. 미리보기와 메뉴 생성은 가능합니다."
+
+msgid "colorMenuCreator.colors"
+msgstr "색상 배리에이션"
+
+msgid "colorMenuCreator.colors.add"
+msgstr "+ 색상 추가"
+
+msgid "colorMenuCreator.colors.placeholder"
+msgstr "색상 배리에이션 Prefab이나 씬의 오브젝트를 여기에 드래그 앤 드롭하거나 '+ 색상 추가'를 클릭하세요"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.duplicate"
+msgstr "목록에 이미 있는 Prefab {0}개는 추가하지 않았습니다."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.invalid"
+msgstr "{0}개는 추가하지 않았습니다. 베이스 자체, 베이스 안이나 베이스를 포함하는 오브젝트, 머티리얼이 없는 오브젝트는 색상으로 사용할 수 없습니다."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.sceneInAvatar"
+msgstr "{0}은(는) 아바타 안에 있어 이대로는 아바타와 함께 빌드됩니다. 메뉴를 만든 뒤 아바타 밖으로 옮기거나 삭제하세요."
+
+msgid "colorMenuCreator.row.include.tooltip"
+msgstr "메뉴에 포함. 체크를 해제한 색상도 미리보기와 Swap에는 사용할 수 있습니다"
+
+msgid "colorMenuCreator.row.handle.tooltip"
+msgstr "드래그하여 순서 변경. 순서가 메뉴 순서가 됩니다"
+
+msgid "colorMenuCreator.row.base.tooltip"
+msgstr "베이스: 현재 씬에 배치된 색상입니다. 메뉴의 기본 색상이 됩니다"
+
+msgid "colorMenuCreator.row.baseField.tooltip"
+msgstr "베이스의 Prefab. 변경하려면 '베이스' 필드나 Swap을 사용하세요"
+
+msgid "colorMenuCreator.row.field.tooltip"
+msgstr "색상 배리에이션 Prefab 또는 씬의 오브젝트(인스턴스에서의 변경도 포함해 읽습니다)"
+
+msgid "colorMenuCreator.row.swap"
+msgstr "Swap"
+
+msgid "colorMenuCreator.row.swap.tooltip"
+msgstr "씬의 베이스를 이 Prefab으로 교체합니다"
+
+msgid "colorMenuCreator.row.swap.sceneObject"
+msgstr "씬의 오브젝트와는 교체할 수 없습니다. Swap은 Prefab 에셋 행에서 사용할 수 있습니다"
+
+msgid "colorMenuCreator.row.remove.tooltip"
+msgstr "이 색상 삭제"
+
+msgid "colorMenuCreator.row.name.tooltip"
+msgstr "메뉴 항목 이름"
+
+msgid "colorMenuCreator.row.edit.tooltip"
+msgstr "이름 편집"
+
+msgid "colorMenuCreator.row.base"
+msgstr "베이스"
+
+msgid "colorMenuCreator.row.noChange"
+msgstr "변화 없음"
+
+msgid "colorMenuCreator.row.noChange.tooltip"
+msgstr "이 Prefab으로는 베이스의 머티리얼이 바뀌지 않습니다. 같은 의상의 색상 배리에이션인지 확인하세요."
+
+#, csharp-format
+msgid "colorMenuCreator.row.unmatched.tooltip"
+msgstr "이 Prefab의 Renderer 일부를 베이스에서 찾을 수 없어 해당 부분의 색상은 적용되지 않습니다:\n{0}"
+
+#, csharp-format
+msgid "colorMenuCreator.row.match.tooltip"
+msgstr "Renderer {0}/{1}개 대응, 베이스와 다른 머티리얼 슬롯 {2}개"
+
+msgid "colorMenuCreator.swap.confirmTitle"
+msgstr "Prefab 교체"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.confirmMessage"
+msgstr "씬의 '{0}'을(를) '{1}'(으)로 교체하시겠습니까?"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.materialOverrides"
+msgstr "새 색상이 표시되도록 인스턴스의 Renderer {0}개에 있는 머티리얼 오버라이드를 되돌립니다. 다른 오버라이드는 그대로 유지됩니다."
+
+msgid "colorMenuCreator.swap.existingMenu"
+msgstr "이 의상에는 이미 Color Menu가 있습니다. 메뉴의 기본 색상이 새 Prefab의 색상으로 바뀌므로, 필요하면 메뉴를 다시 만드세요."
+
+msgid "colorMenuCreator.swap.confirmOk"
+msgstr "교체"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.failed"
+msgstr "Prefab을 교체하지 못했습니다: {0}"
+
+msgid "colorMenuCreator.preview"
+msgstr "미리보기"
+
+msgid "colorMenuCreator.preview.prev.tooltip"
+msgstr "이전"
+
+msgid "colorMenuCreator.preview.next.tooltip"
+msgstr "다음"
+
+msgid "colorMenuCreator.preview.unavailable"
+msgstr "미리보기에는 NDMF 1.11.0 이상이 필요합니다."
+
+msgid "colorMenuCreator.preview.needBase"
+msgstr "베이스를 지정하면 색상을 미리볼 수 있습니다."
+
+msgid "colorMenuCreator.preview.needColor"
+msgstr "색상 배리에이션 Prefab을 추가하면 미리볼 수 있습니다."
+
+#, csharp-format
+msgid "colorMenuCreator.preview.baseChoice"
+msgstr "{0} (베이스)"
+
+#, csharp-format
+msgid "colorMenuCreator.preview.position"
+msgstr "{0} ({1}/{2})"
+
+msgid "colorMenuCreator.preview.nodeName"
+msgstr "Color Menu Creator 미리보기"
+
+msgid "colorMenuCreator.menu"
+msgstr "메뉴"
+
+msgid "colorMenuCreator.stats.textureMemory"
+msgstr "텍스처 메모리"
+
+msgid "colorMenuCreator.stats.materialSlots"
+msgstr "머티리얼 슬롯 수"
+
+msgid "colorMenuCreator.stats.materialSlots.tooltip"
+msgstr "VRChat 퍼포먼스 랭크의 Material Slots와 같은 방식(파티클과 Trail / Line 포함)으로 세며, Mesh Info Display와 같은 값입니다. '색상 변경 대상'은 체크한 색상으로 머티리얼이 바뀌는 메시의 슬롯 수입니다."
+
+#, csharp-format
+msgid "colorMenuCreator.stats.slotsValue"
+msgstr "{0} (그중 색상 변경 대상 {1})"
+
+msgid "colorMenuCreator.stats.mergeNote"
+msgstr "색상 변경 대상 메시는 AAO: Avatar Optimizer의 Trace and Optimize 자동 병합 대상에서 제외되므로, 빌드 후에도 슬롯이 줄지 않습니다. 메뉴를 다 만든 뒤 대상 메시를 함께 선택하고 우클릭 'Create Merge Skinned Mesh (Exclude Object Toggle)'로 병합하면 색상 변경을 깨뜨리지 않고 부하를 줄일 수 있습니다. MA Object Toggle 이외의 방법(애니메이터 등)으로 켜고 끄는 메시는 병합하면 전환할 수 없게 되므로 선택에 포함하지 마세요."
+
+msgid "colorMenuCreator.stats.mergeNoteNoAao"
+msgstr "색상 변경 대상 메시는 AAO: Avatar Optimizer의 Trace and Optimize 자동 병합 대상에서 제외되므로, 빌드 후에도 슬롯이 줄지 않습니다. AAO를 도입하면 우클릭 'Create Merge Skinned Mesh (Exclude Object Toggle)'로 색상 변경을 깨뜨리지 않고 병합할 수 있습니다."
+
+#, csharp-format
+msgid "colorMenuCreator.stats.value"
+msgstr "{0} (베이스만 {1})"
+
+msgid "colorMenuCreator.stats.textureMemory.tooltip"
+msgstr "체크한 색상을 메뉴에 넣었을 때 이 의상의 텍스처 메모리 예상치입니다. 메뉴에 넣은 색상의 텍스처는 모두 빌드에 포함됩니다. 각 텍스처의 크기, 밉맵, 현재 빌드 타깃의 형식으로 계산합니다."
+
+msgid "colorMenuCreator.menu.advanced"
+msgstr "고급 설정"
+
+msgid "colorMenuCreator.menu.method"
+msgstr "생성 방식"
+
+msgid "colorMenuCreator.menu.method.tooltip"
+msgstr "머티리얼 전환에 사용할 Modular Avatar 컴포넌트"
+
+msgid "colorMenuCreator.method.setter"
+msgstr "Material Setter"
+
+msgid "colorMenuCreator.method.setterAllSlots"
+msgstr "Material Setter (모든 슬롯)"
+
+msgid "colorMenuCreator.method.swap"
+msgstr "Material Swap"
+
+msgid "colorMenuCreator.method.swapPerObject"
+msgstr "Material Swap (오브젝트별)"
+
+msgid "colorMenuCreator.bits.reduce"
+msgstr "파라미터 비트 수 줄이기"
+
+msgid "colorMenuCreator.bits.reduce.tooltip"
+msgstr "메뉴 파라미터를 일반적인 8비트보다 적은 비트 수로 동기화합니다 (Modular Avatar 1.19.0 이상)."
+
+msgid "colorMenuCreator.bits.width"
+msgstr "비트 수"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.option"
+msgstr "{0}비트"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.required"
+msgstr "{0}색 → {1}비트가 필요합니다."
+
+#, csharp-format
+msgid "colorMenuCreator.bits.capacity"
+msgstr "{0}비트: 최대 {1}색 ({2}색 더 추가 가능)"
+
+msgid "colorMenuCreator.bits.default"
+msgstr "끄면 8비트로 동기화합니다."
+
+msgid "colorMenuCreator.bits.requiresMA"
+msgstr "비트 수를 줄이려면 Modular Avatar 1.19.0 이상이 필요합니다."
+
+msgid "colorMenuCreator.bits.fitsInBool"
+msgstr "2색 이하일 때는 파라미터가 Bool(1비트)이 되므로 줄일 필요가 없습니다."
+
+msgid "colorMenuCreator.create"
+msgstr "색상 변경 메뉴 만들기"
+
+msgid "colorMenuCreator.create.needBase"
+msgstr "먼저 베이스를 지정하세요."
+
+msgid "colorMenuCreator.create.needColor"
+msgstr "메뉴에 포함할 색상 배리에이션 Prefab을 하나 이상 체크하세요."
+
+msgid "colorMenuCreator.create.willReplace"
+msgstr "기존 Color Menu는 다시 만들어집니다."
+
+msgid "colorMenuCreator.create.replaceTitle"
+msgstr "Color Menu 다시 만들기"
+
+#, csharp-format
+msgid "colorMenuCreator.create.replaceMessage"
+msgstr "'{0}'에는 이미 Color Menu가 있습니다. 삭제하고 새로 만드시겠습니까?"
+
+msgid "colorMenuCreator.create.replaceOk"
+msgstr "다시 만들기"
+
+#, csharp-format
+msgid "colorMenuCreator.create.failed"
+msgstr "색상 변경 메뉴를 만들지 못했습니다: {0}"

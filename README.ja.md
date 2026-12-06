@@ -139,9 +139,13 @@ Animationタブのクリップ定義とHumanoidのボーンマッピング（Ava
 
 Modular Avatarのマテリアル制御コンポーネントを使用した色変更メニューを自動生成します。カラーバリエーションのPrefabから数クリックで色変更メニューを作成でき、複数のPrefabからの同時生成にも対応しています。
 
-使用条件: [Modular Avatar](https://modular-avatar.nadena.dev/ja) 1.13.0以上
+使用条件: [Modular Avatar](https://modular-avatar.nadena.dev/ja) 1.13.0以上（Color Menu Creator のプレビューには NDMF 1.11.0 以上、パラメーターのビット数を減らすには Modular Avatar 1.19.0 以上が必要）
 
 #### 使い方
+
+**Color Menu Creator（おすすめ）**：ベースにする衣装をアバターの下に置き、右クリック → `Open Color Menu Creator...` で開きます。色違いの Prefab（シーン上で色を変えたオブジェクトも可）をドラッグ＆ドロップすると、シーン上の衣装で色を見比べられ（NDMF プレビュー）、気に入った色は `Swap` でシーン上の衣装と入れ替えられます。メニュー項目の名前は Prefab 名から自動で付き、メニューに入れる色をチェックし、並び順と名前を整えてから `色変更メニューを作成` で作ります。チェックした色を基準に、この衣装のテクスチャメモリの見積もりと、マテリアルスロット数（うち色変更の対象。AAO で自動統合されないため注意書きも表示）を表示します。生成方式やパラメーターのビット数も選べます。
+
+**右クリックだけで作る**：
 
 1. カラーバリエーションPrefabを選択 → 右クリック → `Copy Color Variants`（複数選択可）
 2. ターゲットの衣装を選択 → 右クリック → `Create Color Menu`（コピー後に表示されます）
@@ -202,7 +206,7 @@ Material Swapは「マテリアルX」を1つのマテリアルにしか置き�
 
 Material Setter/Swapはビルド時にマテリアル差し替えアニメーションを生成するため、色変更メニューの対象メッシュはAAO: Avatar OptimizerのTrace and Optimizeによる自動メッシュ統合の対象外になり、ドローコールなどの負荷が増えがちです。余裕があれば[Merge Skinned Mesh (Color Menu Safe)](#merge-skinned-mesh-color-menu-safe)で対象メッシュを統合すると、色変更メニューを壊さずに負荷を抑えられます。
 
-アクセス: ヒエラルキー右クリック `Kanameliser Editor Plus > Copy Color Variants / Create Color Menu / Advanced / [How to Create Color Menu] / Add Material Slot Remapping`
+アクセス: ヒエラルキー右クリック `Kanameliser Editor Plus > Open Color Menu Creator... / Copy Color Variants / Create Color Menu / Advanced / [How to Create Color Menu] / Add Material Slot Remapping`
 
 ### Merge Skinned Mesh (Color Menu Safe)
 

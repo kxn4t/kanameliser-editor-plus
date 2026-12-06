@@ -1,5 +1,6 @@
 using UnityEditor;
 using UnityEngine;
+using Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator;
 using Kanameliser.Editor.MAMaterialHelper.Common;
 using Kanameliser.Editor.MAMaterialHelper.MaterialSwap;
 using Kanameliser.Editor.MAMaterialHelper.MaterialSetter;
@@ -14,6 +15,8 @@ namespace Kanameliser.Editor.MAMaterialHelper
     public static class MAMaterialHelperEditor
     {
         private const string MENU_PATH_HOW_TO = "GameObject/Kanameliser Editor Plus/[How to Create Color Menu]";
+        private const string MENU_PATH_OPEN_CREATOR = "GameObject/Kanameliser Editor Plus/Open Color Menu Creator...";
+        private const string MENU_PATH_TOOLS_CREATOR = "Tools/Kanameliser Editor Plus/Color Menu Creator";
         private const string MENU_PATH_COPY = "GameObject/Kanameliser Editor Plus/Copy Color Variants";
         private const string MENU_PATH_CREATE_SETTER = "GameObject/Kanameliser Editor Plus/Create Color Menu";
         private const string MENU_PATH_CREATE_SETTER_ALL_SLOTS = "GameObject/Kanameliser Editor Plus/Advanced/Create Material Setter (All Slots)";
@@ -51,6 +54,28 @@ namespace Kanameliser.Editor.MAMaterialHelper
         public static bool ValidateAddMaterialSlotRemapping()
         {
             return Selection.activeGameObject != null;
+        }
+
+        // -1 places the main entry point above Copy Color Variants, at the top of the color menu group
+        [MenuItem(MENU_PATH_OPEN_CREATOR, false, MENU_PRIORITY - 1)]
+        public static void OpenColorMenuCreator(MenuCommand command)
+        {
+            // GameObject/ menu handlers run once per selected object; open the window only once
+            var selected = command.context as GameObject;
+            if (selected != null && Selection.gameObjects.Length > 1 && selected != Selection.activeGameObject) return;
+            ColorMenuCreatorWindow.Open(selected != null ? selected : Selection.activeGameObject);
+        }
+
+        [MenuItem(MENU_PATH_OPEN_CREATOR, true)]
+        public static bool ValidateOpenColorMenuCreator()
+        {
+            return Selection.activeGameObject != null;
+        }
+
+        [MenuItem(MENU_PATH_TOOLS_CREATOR)]
+        public static void ShowColorMenuCreator()
+        {
+            ColorMenuCreatorWindow.ShowWindow();
         }
 
         // +5 places this below the Advanced/ submenu, at the end of the color menu group

@@ -12,6 +12,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MA Material Helper** — Added **Color Menu Creator**, a window that builds a color change menu from color variation Prefabs. Drop the Prefabs in, compare them on the outfit in the scene with an NDMF preview, `Swap` the outfit to the color you like, and create the menu.
+  - Open it by right-clicking the outfit → `Open Color Menu Creator...`, or from `Tools > Kanameliser Editor Plus > Color Menu Creator`
+  - Menu item names are derived from the Prefab names and can be edited; drag the rows to set the menu order
+  - Only checked colors go into the menu; unchecked ones can still be previewed and swapped. The base row's check adds an item that selects the base color
+  - Objects in the scene can be colors too, read with the material changes made on the instance (Swap is not available for them)
+  - Shows the estimated texture memory of the outfit with the checked colors next to the base alone, and the outfit's material slots including those of the meshes the menu changes. Since AAO: Avatar Optimizer does not merge those meshes automatically, the window suggests merging them with `Create Merge Skinned Mesh (Exclude Object Toggle)`
+  - The menu parameter can be synced with fewer bits than the usual 8 (Modular Avatar 1.19.0 or later); the window shows the bits needed and how many more colors fit
+
+### Changed
+
+- **MA Material Helper** — `[How to Create Color Menu]` now also explains Color Menu Creator.
+- **MA Material Helper** — When colors added with `Create Color Menu` (or the Material Swap commands) no longer fit a menu whose parameter bit count was reduced, the bit count is raised.
+
+---
+
+### 追加
+
+- **MA Material Helper** — 色違いの Prefab から色変更メニューを作るウィンドウ **Color Menu Creator** を追加しました。Prefab をドラッグ＆ドロップし、シーン上の衣装で NDMF プレビューを使って色を見比べ、気に入った色に `Swap` で入れ替えてからメニューを作成できます。
+  - 衣装を右クリック → `Open Color Menu Creator...`、または `Tools > Kanameliser Editor Plus > Color Menu Creator` から開けます
+  - メニュー項目の名前は Prefab 名から自動で付き、編集できます。行をドラッグしてメニューの順番を変えられます
+  - チェックした色だけがメニューに入ります。チェックを外した色もプレビューと Swap には使えます。ベースの行をチェックすると、ベースの色を選ぶ項目も作られます
+  - シーン上のオブジェクトも色として使え、インスタンスでのマテリアルの変更も含めて読み取ります（Swap は使えません）
+  - チェックした色を入れたときの、この衣装のテクスチャメモリの見積もりをベースだけの場合と並べて表示し、マテリアルスロット数とそのうち色変更の対象の分も表示します。色変更の対象のメッシュは AAO: Avatar Optimizer で自動統合されないため、`Create Merge Skinned Mesh (Exclude Object Toggle)` での統合を案内します
+  - メニューのパラメーターを、通常の 8 ビットより少ないビット数で同期できます（Modular Avatar 1.19.0 以上）。必要なビット数と、あと何色追加できるかが表示されます
+
+### 変更
+
+- **MA Material Helper** — `[How to Create Color Menu]` に Color Menu Creator の説明を追加しました。
+- **MA Material Helper** — パラメーターのビット数を減らしたメニューに `Create Color Menu`（または Material Swap の各コマンド）で色を足して収まらなくなった場合、ビット数を自動で上げるようにしました。
+
 ## [1.3.0] - 2026-11-03
 
 ### Added

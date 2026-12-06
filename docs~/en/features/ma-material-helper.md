@@ -2,9 +2,84 @@
 
 Automatically generates color change menus using Modular Avatar's material control components. Create color change menus from color variation prefabs in just a few clicks, with support for simultaneous generation from multiple prefabs.
 
-**Requirement:** [Modular Avatar](https://modular-avatar.nadena.dev/) 1.13.0 or higher
+**Requirement:** [Modular Avatar](https://modular-avatar.nadena.dev/) 1.13.0 or higher (the Color Menu Creator preview needs NDMF 1.11.0 or higher, and reducing the parameter bit count needs Modular Avatar 1.19.0 or higher)
 
 ## Usage
+
+There are two ways to create a color change menu. Color Menu Creator, which lets you compare the colors while you build the menu, is recommended.
+
+### With Color Menu Creator (recommended)
+
+1. Place the base outfit Prefab under your avatar, then right-click it → `Open Color Menu Creator...`
+2. Drag and drop the color variation Prefabs from the Project window (multiple supported; objects in the scene work too)
+3. Switch colors with the preview dropdown or ◀ ▶ and compare them on the outfit in the scene
+4. If you like a color, `Swap` replaces the outfit in the scene with that Prefab
+5. Click `Create Color Menu`
+
+A "Color Menu" is created under the outfit. The window can also be opened from `Tools > Kanameliser Editor Plus > Color Menu Creator`.
+
+| Item | Description |
+| --- | --- |
+| Base | The outfit placed under your avatar (a Prefab instance in the scene). The menu is created on it, and its colors become the default colors of the menu |
+| Colors | The list of color variation Prefabs. The order is the menu order; drag the ≡ handle to reorder. The ★ row is the base |
+| Check | Only checked colors become menu items. Unchecked colors can still be previewed and swapped. Unchecking the base row leaves out the item that selects the base color; the base color then shows when no color is selected |
+| Name | The menu item name of each color. It is derived from the Prefab names by removing the parts they share, and can be edited with ✎ |
+| Match | How many Renderers of the color Prefab were matched to the base. With ⚠, some of its colors are not applied |
+| Preview | Shows the selected color on the base in the scene with an NDMF preview. Clicking a row also selects it |
+| Swap | Replaces the base in the scene with the row's Prefab |
+
+#### Using objects in the scene as colors
+
+Objects dragged in from the Hierarchy are read as colors with the material changes made on the instance, so color tweaks that were never saved as a Prefab can go into the menu as they are.
+
+- The menu gets the colors as they are when it is created
+- Swap is not available for them: Swap replaces the Prefab asset, so the changes made on another instance cannot come along
+- The base itself, objects inside it, and objects containing it (such as the avatar) cannot be used
+- Left inside an avatar, they are built with it. Once the menu is created, move them out of the avatar or delete them (the window points this out)
+
+#### How Swap works
+
+- The swapped instance becomes an instance of the new Prefab, and is renamed to the new Prefab's name
+- Added objects and components, and overrides other than materials, are kept. Material overrides on the instance would hide the new colors, so they are reverted after a confirmation
+- Undo restores the previous Prefab
+- An outfit nested inside an avatar Prefab cannot be swapped. Preview and menu creation still work
+
+::: warning Swap renames the outfit
+Anything that refers to the outfit by its path from the avatar root (material settings of Avatar Menu Creator for MA, hand-made animations, and so on) does not follow the rename. References from Modular Avatar components keep working.
+:::
+
+#### Menu settings
+
+- **Texture memory**: estimate for this outfit with the checked colors in the menu. The textures of every color in the menu are included in the build, so it grows with each color; the value of the base alone is shown next to it. Computed from the size, mipmaps and format of each texture for the current build target
+- **Material slots**: the material slots of this outfit, and how many of them belong to meshes whose materials the checked colors change. Counted like VRChat's Material Slots, the same as Mesh Info Display
+
+::: warning AAO does not merge the meshes a color menu changes
+Material Setter / Swap generate material replacement animations at build time, so the meshes a color menu changes are excluded from automatic merging by AAO: Avatar Optimizer's Trace and Optimize, and their slots remain after the build. The window points this out as well.
+
+Once the menu is done, select those meshes together and merge them with the right-click `Create Merge Skinned Mesh (Exclude Object Toggle)` to reduce the load without breaking the color menu. Leave out meshes turned on and off by other means than MA Object Toggle (an animator, for instance): merging them breaks the switch. See [Merge Skinned Mesh (Color Menu Safe)](./color-menu-safe-merge) for details.
+:::
+
+- If the outfit already has a "Color Menu", it is recreated after a confirmation
+
+The advanced settings offer:
+
+| Item | Description |
+| --- | --- |
+| Method | Material Setter (default), Material Setter (All Slots), Material Swap, Material Swap (Per Object). The same methods as the right-click commands |
+| Reduce the parameter bit count | Syncs the menu parameter with fewer bits than the usual 8 (Modular Avatar 1.19.0 or higher). Shows the bits needed and how many more colors fit in the chosen bit count |
+
+The bits needed depend on the number of colors, the base included.
+
+| Colors (base included) | Bits |
+| --- | --- |
+| 2 | 1 (a Bool, so there is nothing to reduce) |
+| 3–4 | 2 |
+| 5–8 | 3 |
+| 9–16 | 4 |
+
+When colors added with the right-click `Create Color Menu` no longer fit a reduced bit count, the bit count is raised automatically.
+
+### With right-click commands only
 
 1. Select color variation prefabs → Right-click → `Copy Color Variants` (multiple selection supported)
 2. Select target outfit → Right-click → `Create Color Menu` (this item appears after copying)
@@ -69,7 +144,7 @@ When you can spare the effort, merge the target meshes with [Merge Skinned Mesh 
 
 ## Access
 
-Right-click in Hierarchy → `Kanameliser Editor Plus > Copy Color Variants / Create Color Menu / Advanced / [How to Create Color Menu] / Add Material Slot Remapping`
+Right-click in Hierarchy → `Kanameliser Editor Plus > Open Color Menu Creator... / Copy Color Variants / Create Color Menu / Advanced / [How to Create Color Menu] / Add Material Slot Remapping`
 
 ## Verbose Matching Logs
 

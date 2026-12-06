@@ -1,6 +1,17 @@
+.guide-scroll {
+    flex-grow: 1;
+}
+
 .guide-container {
     flex-grow: 1;
     padding: 12px 16px 16px 16px;
+}
+
+.guide-section-title {
+    -unity-font-style: bold;
+    margin-top: 6px;
+    margin-bottom: 6px;
+    white-space: normal;
 }
 
 .language-switcher {
