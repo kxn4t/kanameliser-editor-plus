@@ -42,6 +42,21 @@ msgstr "Select the color variant prefab(s) and right-click → 'Copy Color Varia
 msgid "maMaterialHelper.guide.step2"
 msgstr "Select the target outfit and right-click → 'Create Color Menu' (this item appears after Step 1)"
 
+msgid "maMaterialHelper.guide.creatorTitle"
+msgstr "With Color Menu Creator (recommended)"
+
+msgid "maMaterialHelper.guide.creatorStep1"
+msgstr "Place the outfit under your avatar, then right-click it → 'Open Color Menu Creator...'"
+
+msgid "maMaterialHelper.guide.creatorStep2"
+msgstr "Drag and drop the color variant Prefabs and compare them in the preview. 'Swap' replaces the outfit in the scene with the color you like"
+
+msgid "maMaterialHelper.guide.creatorStep3"
+msgstr "Click 'Create Color Menu'"
+
+msgid "maMaterialHelper.guide.quickTitle"
+msgstr "With right-click commands only"
+
 msgid "maMaterialHelper.guide.statusNotCopied"
 msgstr "No color variants copied yet — start with Step 1"
 
@@ -1018,3 +1033,250 @@ msgstr "Create {0} anew"
 
 msgid "componentCopier.otherSide.note.paired"
 msgstr "Paired by an earlier apply"
+
+# ── Color Menu Creator ──
+
+msgid "colorMenuCreator.base"
+msgstr "Base"
+
+msgid "colorMenuCreator.base.tooltip"
+msgstr "The outfit placed under the avatar (a Prefab instance in the scene). The color menu is created on it, and the colors are previewed on it."
+
+msgid "colorMenuCreator.base.hint"
+msgstr "Set the Prefab instance of the outfit placed under your avatar. You can also right-click the outfit → 'Open Color Menu Creator...'."
+
+msgid "colorMenuCreator.base.notPrefabInstance"
+msgstr "Specify a Prefab instance in the scene (the outfit placed under your avatar)."
+
+msgid "colorMenuCreator.base.notInAvatar"
+msgstr "Specify a Prefab instance placed inside an avatar."
+
+msgid "colorMenuCreator.base.nested"
+msgstr "This outfit is part of another Prefab (such as an avatar Prefab), so Swap is not available. Preview and menu creation still work."
+
+msgid "colorMenuCreator.colors"
+msgstr "Colors"
+
+msgid "colorMenuCreator.colors.add"
+msgstr "+ Add Color"
+
+msgid "colorMenuCreator.colors.placeholder"
+msgstr "Drag and drop color variant Prefabs or scene objects here, or click '+ Add Color'"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.duplicate"
+msgstr "{0} Prefab(s) already in the list were not added."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.invalid"
+msgstr "{0} item(s) were not added. The base itself, objects inside it or containing it, and objects without materials cannot be colors."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.sceneInAvatar"
+msgstr "{0} is inside an avatar and would be built with it. Once the menu is created, move it out of the avatar or delete it."
+
+msgid "colorMenuCreator.row.include.tooltip"
+msgstr "Include in the menu. Unchecked colors can still be previewed and swapped"
+
+msgid "colorMenuCreator.row.handle.tooltip"
+msgstr "Drag to reorder. The order is the menu order"
+
+msgid "colorMenuCreator.row.base.tooltip"
+msgstr "Base: the color currently placed in the scene. It becomes the default color of the menu"
+
+msgid "colorMenuCreator.row.baseField.tooltip"
+msgstr "Prefab of the base. To change it, use the Base field or Swap"
+
+msgid "colorMenuCreator.row.field.tooltip"
+msgstr "Color variant Prefab, or an object in the scene (read with its instance overrides)"
+
+msgid "colorMenuCreator.row.swap"
+msgstr "Swap"
+
+msgid "colorMenuCreator.row.swap.tooltip"
+msgstr "Replace the base in the scene with this Prefab"
+
+msgid "colorMenuCreator.row.swap.sceneObject"
+msgstr "A scene object cannot be swapped in. Swap works on Prefab asset rows"
+
+msgid "colorMenuCreator.row.remove.tooltip"
+msgstr "Remove this color"
+
+msgid "colorMenuCreator.row.name.tooltip"
+msgstr "Name of the menu item"
+
+msgid "colorMenuCreator.row.edit.tooltip"
+msgstr "Edit the name"
+
+msgid "colorMenuCreator.row.base"
+msgstr "Base"
+
+msgid "colorMenuCreator.row.noChange"
+msgstr "No change"
+
+msgid "colorMenuCreator.row.noChange.tooltip"
+msgstr "This Prefab changes no material of the base. Check that it is a color variant of the same outfit."
+
+#, csharp-format
+msgid "colorMenuCreator.row.unmatched.tooltip"
+msgstr "Some Renderers of this Prefab were not found in the base, so their colors are not applied:\n{0}"
+
+#, csharp-format
+msgid "colorMenuCreator.row.match.tooltip"
+msgstr "{0}/{1} Renderers matched, {2} material slot(s) differ from the base"
+
+msgid "colorMenuCreator.swap.confirmTitle"
+msgstr "Swap Prefab"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.confirmMessage"
+msgstr "Replace '{0}' in the scene with '{1}'?"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.materialOverrides"
+msgstr "The material overrides on {0} Renderer(s) of the instance will be reverted so the new colors show. Other overrides are kept."
+
+msgid "colorMenuCreator.swap.existingMenu"
+msgstr "This outfit already has a Color Menu. Its default color changes to the new Prefab's colors, so recreate the menu if needed."
+
+msgid "colorMenuCreator.swap.confirmOk"
+msgstr "Swap"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.failed"
+msgstr "Failed to swap the Prefab: {0}"
+
+msgid "colorMenuCreator.preview"
+msgstr "Preview"
+
+msgid "colorMenuCreator.preview.prev.tooltip"
+msgstr "Previous"
+
+msgid "colorMenuCreator.preview.next.tooltip"
+msgstr "Next"
+
+msgid "colorMenuCreator.preview.unavailable"
+msgstr "Preview requires NDMF 1.11.0 or later."
+
+msgid "colorMenuCreator.preview.needBase"
+msgstr "Set a base to preview the colors on it."
+
+msgid "colorMenuCreator.preview.needColor"
+msgstr "Add color variant Prefabs to preview them."
+
+#, csharp-format
+msgid "colorMenuCreator.preview.baseChoice"
+msgstr "{0} (base)"
+
+#, csharp-format
+msgid "colorMenuCreator.preview.position"
+msgstr "{0} ({1}/{2})"
+
+msgid "colorMenuCreator.preview.nodeName"
+msgstr "Color Menu Creator Preview"
+
+msgid "colorMenuCreator.menu"
+msgstr "Menu"
+
+msgid "colorMenuCreator.stats.textureMemory"
+msgstr "Texture memory"
+
+msgid "colorMenuCreator.stats.materialSlots"
+msgstr "Material slots"
+
+msgid "colorMenuCreator.stats.materialSlots.tooltip"
+msgstr "Counted like VRChat's Material Slots (particle systems and Trail / Line renderers included), the same as Mesh Info Display. 'Changed by the menu' is the slots of the meshes whose materials the checked colors change."
+
+#, csharp-format
+msgid "colorMenuCreator.stats.slotsValue"
+msgstr "{0} ({1} changed by the menu)"
+
+msgid "colorMenuCreator.stats.mergeNote"
+msgstr "Meshes changed by a color menu are excluded from automatic merging by AAO: Avatar Optimizer's Trace and Optimize, so their slots remain after the build. Once the menu is done, select those meshes together and merge them with the right-click 'Create Merge Skinned Mesh (Exclude Object Toggle)' to reduce the load without breaking the color menu. Leave out meshes turned on and off by other means than MA Object Toggle (an animator, for instance): merging them breaks the switch."
+
+msgid "colorMenuCreator.stats.mergeNoteNoAao"
+msgstr "Meshes changed by a color menu are excluded from automatic merging by AAO: Avatar Optimizer's Trace and Optimize, so their slots remain after the build. With AAO installed, the right-click 'Create Merge Skinned Mesh (Exclude Object Toggle)' merges them without breaking the color menu."
+
+#, csharp-format
+msgid "colorMenuCreator.stats.value"
+msgstr "{0} (base only {1})"
+
+msgid "colorMenuCreator.stats.textureMemory.tooltip"
+msgstr "Estimated texture memory of this outfit with the checked colors in the menu: the textures of every color in the menu are included in the build. Computed from the size, mipmaps and format of each texture for the current build target."
+
+msgid "colorMenuCreator.menu.advanced"
+msgstr "Advanced"
+
+msgid "colorMenuCreator.menu.method"
+msgstr "Method"
+
+msgid "colorMenuCreator.menu.method.tooltip"
+msgstr "Modular Avatar component used to change the materials"
+
+msgid "colorMenuCreator.method.setter"
+msgstr "Material Setter"
+
+msgid "colorMenuCreator.method.setterAllSlots"
+msgstr "Material Setter (All Slots)"
+
+msgid "colorMenuCreator.method.swap"
+msgstr "Material Swap"
+
+msgid "colorMenuCreator.method.swapPerObject"
+msgstr "Material Swap (Per Object)"
+
+msgid "colorMenuCreator.bits.reduce"
+msgstr "Reduce the parameter bit count"
+
+msgid "colorMenuCreator.bits.reduce.tooltip"
+msgstr "Syncs the menu parameter with fewer bits than the usual 8 (Modular Avatar 1.19.0 or later)."
+
+msgid "colorMenuCreator.bits.width"
+msgstr "Bits"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.option"
+msgstr "{0} bits"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.required"
+msgstr "{0} colors need {1} bits."
+
+#, csharp-format
+msgid "colorMenuCreator.bits.capacity"
+msgstr "{0} bits: up to {1} colors ({2} more can be added)"
+
+msgid "colorMenuCreator.bits.default"
+msgstr "When off, the parameter is synced with 8 bits."
+
+msgid "colorMenuCreator.bits.requiresMA"
+msgstr "Reducing the bit count requires Modular Avatar 1.19.0 or later."
+
+msgid "colorMenuCreator.bits.fitsInBool"
+msgstr "With 2 colors or fewer the parameter is a Bool (1 bit), so there is nothing to reduce."
+
+msgid "colorMenuCreator.create"
+msgstr "Create Color Menu"
+
+msgid "colorMenuCreator.create.needBase"
+msgstr "Set a base first."
+
+msgid "colorMenuCreator.create.needColor"
+msgstr "Check at least one color variant Prefab to include in the menu."
+
+msgid "colorMenuCreator.create.willReplace"
+msgstr "The existing Color Menu will be recreated."
+
+msgid "colorMenuCreator.create.replaceTitle"
+msgstr "Recreate Color Menu"
+
+#, csharp-format
+msgid "colorMenuCreator.create.replaceMessage"
+msgstr "'{0}' already has a Color Menu. Delete it and create a new one?"
+
+msgid "colorMenuCreator.create.replaceOk"
+msgstr "Recreate"
+
+#, csharp-format
+msgid "colorMenuCreator.create.failed"
+msgstr "Failed to create the color menu: {0}"

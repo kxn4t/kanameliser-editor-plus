@@ -304,6 +304,103 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
 
         #endregion
 
+        #region Default Item and Parameter Bit Width
+
+        /// <summary>
+        /// Makes a color item the menu's default. With an automatic value, Modular Avatar gives the default
+        /// item the parameter's default value (0), so the item selects the base color.
+        /// </summary>
+        internal static void MarkAsDefaultItem(GameObject colorVariation)
+        {
+#if MODULAR_AVATAR_INSTALLED
+            var menuItem = colorVariation.GetComponent<ModularAvatarMenuItem>();
+            if (menuItem != null) menuItem.isDefault = true;
+#endif
+        }
+
+        /// <summary>True when the installed Modular Avatar (1.19+) can sync an Int parameter with fewer bits.</summary>
+        internal static bool SupportsParameterBitWidth
+        {
+            get
+            {
+#if MODULAR_AVATAR_INSTALLED && KEP_MA_PARAMETER_BIT_WIDTH
+                return true;
+#else
+                return false;
+#endif
+            }
+        }
+
+        /// <summary>
+        /// Declares the color menu's parameter on an MA Parameters component of the menu as a saved, synced
+        /// Int of <paramref name="bitWidth"/> bits. No-op when Modular Avatar cannot set a bit width.
+        /// </summary>
+        internal static void DeclareParameterBitWidth(GameObject colorMenu, string parameterName, int bitWidth)
+        {
+#if MODULAR_AVATAR_INSTALLED && KEP_MA_PARAMETER_BIT_WIDTH
+            var parameters = colorMenu.GetComponent<ModularAvatarParameters>();
+            if (parameters == null)
+            {
+                parameters = Undo.AddComponent<ModularAvatarParameters>(colorMenu);
+            }
+            else
+            {
+                Undo.RecordObject(parameters, "Declare Parameter Bit Width");
+            }
+
+            parameters.parameters.Add(new ParameterConfig
+            {
+                nameOrPrefix = parameterName,
+                syncType = ParameterSyncType.Int,
+                bitWidth = bitWidth,
+                saved = true,
+                defaultValue = 0,
+            });
+#endif
+        }
+
+        /// <summary>
+        /// Raises the bit width declared for <paramref name="parameterName"/> on the color menu when its
+        /// items no longer fit, e.g. after colors were added to a menu created with a reduced bit width.
+        /// Modular Avatar assigns out-of-range values without any warning, so this must not be left to the
+        /// user. No-op when no bit width is declared.
+        /// </summary>
+        internal static void EnsureParameterBitWidthFits(Transform colorMenu, string parameterName)
+        {
+#if MODULAR_AVATAR_INSTALLED && KEP_MA_PARAMETER_BIT_WIDTH
+            if (colorMenu == null) return;
+            var parameters = colorMenu.GetComponent<ModularAvatarParameters>();
+            if (parameters == null) return;
+
+            int index = parameters.parameters.FindIndex(p =>
+                !p.isPrefix && p.nameOrPrefix == parameterName && p.syncType == ParameterSyncType.Int && p.bitWidth > 0);
+            if (index < 0) return;
+
+            int itemCount = 0;
+            bool hasDefaultItem = false;
+            foreach (Transform child in colorMenu)
+            {
+                var menuItem = child.GetComponent<ModularAvatarMenuItem>();
+                if (menuItem == null || menuItem.PortableControl.Parameter != parameterName) continue;
+                itemCount++;
+                hasDefaultItem |= menuItem.isDefault;
+            }
+
+            int valueCount = ParameterBitWidth.ValueCount(itemCount, hasDefaultItem);
+            var config = parameters.parameters[index];
+            int required = Math.Min(ParameterBitWidth.RequiredIntBits(valueCount), ParameterBitWidth.MaxIntBits);
+            if (required <= config.bitWidth) return;
+
+            Undo.RecordObject(parameters, "Raise Parameter Bit Width");
+            int previous = config.bitWidth;
+            config.bitWidth = required;
+            parameters.parameters[index] = config;
+            Debug.Log($"[MA Material Helper] Raised the bit width of '{parameterName}' from {previous} to {required} bits to fit {valueCount} values", parameters);
+#endif
+        }
+
+        #endregion
+
         /// <summary>
         /// Configures a MenuItem as a toggle (public access for generators)
         /// </summary>

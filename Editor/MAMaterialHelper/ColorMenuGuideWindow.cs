@@ -7,8 +7,8 @@ using Kanameliser.EditorPlus;
 namespace Kanameliser.Editor.MAMaterialHelper
 {
     /// <summary>
-    /// Guide window explaining the two-step Color Menu workflow,
-    /// with a live view of the currently copied color data
+    /// Guide window explaining the Color Menu workflows: Color Menu Creator and the two-step
+    /// right-click commands, with a live view of the currently copied color data
     /// </summary>
     public class ColorMenuGuideWindow : EditorWindow
     {
@@ -40,9 +40,14 @@ namespace Kanameliser.Editor.MAMaterialHelper
                 root.styleSheets.Add(styleSheet);
             }
 
+            // Scrolls once the window is shorter than the guide
+            var scroll = new ScrollView(ScrollViewMode.Vertical);
+            scroll.AddToClassList("guide-scroll");
+            root.Add(scroll);
+
             var container = new VisualElement();
             container.AddToClassList("guide-container");
-            root.Add(container);
+            scroll.Add(container);
 
             // Language switcher at top
             var langSwitcher = new IMGUIContainer(Localization.ShowLanguageUI);
@@ -54,6 +59,13 @@ namespace Kanameliser.Editor.MAMaterialHelper
             title.AddToClassList("ndmf-tr");
             container.Add(title);
 
+            // Color Menu Creator first: it is the recommended way
+            container.Add(CreateSectionTitle("maMaterialHelper.guide.creatorTitle"));
+            container.Add(CreateStepCard("1", "maMaterialHelper.guide.creatorStep1"));
+            container.Add(CreateStepCard("2", "maMaterialHelper.guide.creatorStep2"));
+            container.Add(CreateStepCard("3", "maMaterialHelper.guide.creatorStep3"));
+
+            container.Add(CreateSectionTitle("maMaterialHelper.guide.quickTitle"));
             container.Add(CreateStepCard("1", "maMaterialHelper.guide.step1"));
             container.Add(CreateStepCard("2", "maMaterialHelper.guide.step2"));
 
@@ -132,6 +144,14 @@ namespace Kanameliser.Editor.MAMaterialHelper
             row.Add(CreatePerfParagraph(textKey));
 
             return row;
+        }
+
+        private static Label CreateSectionTitle(string textKey)
+        {
+            var label = new Label(textKey);
+            label.AddToClassList("guide-section-title");
+            label.AddToClassList("ndmf-tr");
+            return label;
         }
 
         private static VisualElement CreateStepCard(string number, string textKey)

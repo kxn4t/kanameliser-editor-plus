@@ -37,6 +37,16 @@
             "name": "com.anatawa12.avatar-optimizer",
             "expression": "1.8.0",
             "define": "AVATAR_OPTIMIZER_INSTALLED"
+        },
+        {
+            "name": "nadena.dev.ndmf",
+            "expression": "[1.11.0,2.0.0)",
+            "define": "KEP_NDMF_PREVIEW"
+        },
+        {
+            "name": "nadena.dev.modular-avatar",
+            "expression": "1.19.0",
+            "define": "KEP_MA_PARAMETER_BIT_WIDTH"
         }
     ],
     "noEngineReferences": false

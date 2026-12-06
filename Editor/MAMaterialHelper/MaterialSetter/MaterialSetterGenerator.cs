@@ -57,11 +57,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSetter
                     int colorNumber = startingColorNumber + groupIndex;
                     string colorName = $"{COLOR_PREFIX}{colorNumber}";
 
-                    var colorVariation = ModularAvatarIntegration.CreateMenuToggleVariation(colorMenu, colorName, colorNumber, targetRoot.name, uniqueParameterName);
+                    var colorVariation = CreateColorVariation(colorMenu, colorName, colorNumber, targetRoot, uniqueParameterName, group, skipUnchanged, out int groupMatches);
                     createdVariations.Add(colorVariation);
-
-                    // Create material setters for this group
-                    int groupMatches = SetupMaterialSettersForGroup(colorVariation, targetRoot, group, skipUnchanged);
                     totalSuccessfulMatches += groupMatches;
 
                     if (groupMatches == 0)
@@ -92,6 +89,9 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSetter
                     };
                 }
 
+                // Colors appended to a menu whose parameter bit width was reduced may no longer fit
+                ModularAvatarIntegration.EnsureParameterBitWidthFits(colorMenu, uniqueParameterName);
+
                 EditorUtility.SetDirty(targetRoot);
 
                 // Collapse all Undo operations into a single operation
@@ -116,6 +116,20 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSetter
                     message = Localization.S("maMaterialHelper.createSetterFailed", e.Message)
                 };
             }
+        }
+
+        /// <summary>
+        /// Creates one color item under <paramref name="colorMenu"/> with the Material Setters that apply
+        /// <paramref name="group"/> to <paramref name="targetRoot"/>. Shared by the Create Color Menu
+        /// command and Color Menu Creator.
+        /// </summary>
+        /// <param name="matchCount">Number of material slots set; 0 when nothing in the group matched.</param>
+        internal static GameObject CreateColorVariation(Transform colorMenu, string colorName, int colorNumber,
+            GameObject targetRoot, string parameterName, List<MaterialSetupData> group, bool skipUnchanged, out int matchCount)
+        {
+            var colorVariation = ModularAvatarIntegration.CreateMenuToggleVariation(colorMenu, colorName, colorNumber, targetRoot.name, parameterName);
+            matchCount = SetupMaterialSettersForGroup(colorVariation, targetRoot, group, skipUnchanged);
+            return colorVariation;
         }
 
         #region Private Methods

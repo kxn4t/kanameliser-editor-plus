@@ -19,8 +19,6 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
         private const string COLOR_PREFIX = "Color";
         public const string MENU_ITEM_PARAMETER = "KEP/MaterialSwap";
 
-        private delegate GameObject CreateVariationCallback(Transform colorMenu, string colorName, int colorNumber, string gameObjectName, string parameterName);
-        private delegate int ProcessGroupCallback(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group, out string limitationError);
         private delegate string SuccessMessageFactory(bool isNewMenu, int groupCount, int startingColorNumber);
 
         /// <summary>
@@ -36,8 +34,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
                 return CreateMaterialSwapCore(
                     targetRoot,
                     "Create Material Swap",
-                    CreateMaterialSwapVariation,
-                    SetupMaterialSwapsForGroup,
+                    perObject: false,
                     (isNewMenu, groupCount, startingColorNumber) => isNewMenu
                         ? $"Created Color Menu with {groupCount} color variations (Color{startingColorNumber}-Color{startingColorNumber + groupCount - 1})"
                         : $"Added {groupCount} color variations (Color{startingColorNumber}-Color{startingColorNumber + groupCount - 1})");
@@ -65,8 +62,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
                 return CreateMaterialSwapCore(
                     targetRoot,
                     "Create Material Swap Per Object",
-                    CreateMenuToggleVariation,
-                    SetupMaterialSwapsPerObjectForGroup,
+                    perObject: true,
                     (isNewMenu, groupCount, _) => isNewMenu
                         ? $"Created Color Menu with {groupCount} color variations (per-object components)"
                         : $"Added {groupCount} color variations with per-object components");
@@ -79,6 +75,30 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
                     message = Localization.S("maMaterialHelper.createSwapPerObjectFailed", e.Message)
                 };
             }
+        }
+
+        /// <summary>
+        /// Creates one color item under <paramref name="colorMenu"/> with the Material Swaps that apply
+        /// <paramref name="group"/> to <paramref name="targetRoot"/>. Shared by the Create Material Swap
+        /// commands and Color Menu Creator.
+        /// </summary>
+        /// <param name="perObject">True for one Material Swap per object (Create Material Swap (Per Object)).</param>
+        /// <param name="matchCount">Number of materials swapped; 0 when nothing in the group matched.</param>
+        /// <param name="limitationError">
+        /// Set when the group needs a swap Material Swap cannot express (one source material swapped to
+        /// different materials within an object); null otherwise.
+        /// </param>
+        internal static GameObject CreateColorVariation(Transform colorMenu, string colorName, int colorNumber,
+            GameObject targetRoot, string parameterName, List<MaterialSetupData> group, bool perObject,
+            out int matchCount, out string limitationError)
+        {
+            var colorVariation = perObject
+                ? CreateMenuToggleVariation(colorMenu, colorName, colorNumber, targetRoot.name, parameterName)
+                : CreateMaterialSwapVariation(colorMenu, colorName, colorNumber, targetRoot.name, parameterName);
+            matchCount = perObject
+                ? SetupMaterialSwapsPerObjectForGroup(colorVariation, targetRoot, group, out limitationError)
+                : SetupMaterialSwapsForGroup(colorVariation, targetRoot, group, out limitationError);
+            return colorVariation;
         }
 
         #region Private Classes
@@ -181,8 +201,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
         private static GenerationResult CreateMaterialSwapCore(
             GameObject targetRoot,
             string undoGroupName,
-            CreateVariationCallback createVariation,
-            ProcessGroupCallback processGroup,
+            bool perObject,
             SuccessMessageFactory createSuccessMessage)
         {
             // Set up Undo group for this operation
@@ -214,10 +233,9 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
                 int colorNumber = startingColorNumber + groupIndex;
                 string colorName = $"{COLOR_PREFIX}{colorNumber}";
 
-                var colorVariation = createVariation(colorMenu, colorName, colorNumber, targetRoot.name, uniqueParameterName);
+                var colorVariation = CreateColorVariation(colorMenu, colorName, colorNumber, targetRoot, uniqueParameterName,
+                    group, perObject, out int groupMatches, out string limitationError);
                 createdVariations.Add(colorVariation);
-
-                int groupMatches = processGroup(colorVariation, targetRoot, group, out string limitationError);
                 if (!string.IsNullOrEmpty(limitationError))
                 {
                     limitationErrors.Add(limitationError);
@@ -252,6 +270,9 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
                     message = Localization.S("maMaterialHelper.noMatchingObjects")
                 };
             }
+
+            // Colors appended to a menu whose parameter bit width was reduced may no longer fit
+            ModularAvatarIntegration.EnsureParameterBitWidthFits(colorMenu, uniqueParameterName);
 
             EditorUtility.SetDirty(targetRoot);
 

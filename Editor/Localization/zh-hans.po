@@ -42,6 +42,21 @@ msgstr "选择颜色变体 Prefab 并右键 →“Copy Color Variants”（支�
 msgid "maMaterialHelper.guide.step2"
 msgstr "选择目标服装并右键 →“Create Color Menu”（该项在步骤 1 之后才会显示）"
 
+msgid "maMaterialHelper.guide.creatorTitle"
+msgstr "使用 Color Menu Creator 创建（推荐）"
+
+msgid "maMaterialHelper.guide.creatorStep1"
+msgstr "将服装放在 Avatar 下，然后右键 →“Open Color Menu Creator...”"
+
+msgid "maMaterialHelper.guide.creatorStep2"
+msgstr "拖放颜色变体 Prefab 并在预览中比较。喜欢的颜色可以用“Swap”与场景中的服装替换"
+
+msgid "maMaterialHelper.guide.creatorStep3"
+msgstr "点击“创建颜色切换菜单”"
+
+msgid "maMaterialHelper.guide.quickTitle"
+msgstr "仅使用右键菜单创建"
+
 msgid "maMaterialHelper.guide.statusNotCopied"
 msgstr "尚未复制颜色数据，请从步骤 1 开始"
 
@@ -1017,3 +1032,250 @@ msgstr "新建 {0}"
 
 msgid "componentCopier.otherSide.note.paired"
 msgstr "之前应用时配对的对象"
+
+# ── Color Menu Creator ──
+
+msgid "colorMenuCreator.base"
+msgstr "基础"
+
+msgid "colorMenuCreator.base.tooltip"
+msgstr "放在 Avatar 下的服装（场景中的 Prefab 实例）。颜色切换菜单会创建在这里，颜色预览也显示在这里。"
+
+msgid "colorMenuCreator.base.hint"
+msgstr "请指定放在 Avatar 下的服装的 Prefab 实例。也可以右键服装 →“Open Color Menu Creator...”来指定。"
+
+msgid "colorMenuCreator.base.notPrefabInstance"
+msgstr "请指定场景中的 Prefab 实例（放在 Avatar 下的服装）。"
+
+msgid "colorMenuCreator.base.notInAvatar"
+msgstr "请指定位于 Avatar 内的 Prefab 实例。"
+
+msgid "colorMenuCreator.base.nested"
+msgstr "该服装是其他 Prefab（如 Avatar 的 Prefab）的一部分，因此无法使用 Swap。预览和创建菜单仍可使用。"
+
+msgid "colorMenuCreator.colors"
+msgstr "颜色变体"
+
+msgid "colorMenuCreator.colors.add"
+msgstr "+ 添加颜色"
+
+msgid "colorMenuCreator.colors.placeholder"
+msgstr "将颜色变体 Prefab 或场景中的对象拖放到此处，或点击“+ 添加颜色”"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.duplicate"
+msgstr "已跳过列表中已有的 {0} 个 Prefab。"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.invalid"
+msgstr "有 {0} 项未添加。基础本身、基础内部或包含基础的对象，以及没有材质的对象不能作为颜色。"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.sceneInAvatar"
+msgstr "{0} 位于 Avatar 内，按现状会与 Avatar 一起被构建。创建菜单后，请将其移出 Avatar 或删除。"
+
+msgid "colorMenuCreator.row.include.tooltip"
+msgstr "加入菜单。取消勾选的颜色仍可用于预览和 Swap"
+
+msgid "colorMenuCreator.row.handle.tooltip"
+msgstr "拖动以调整顺序。顺序即菜单顺序"
+
+msgid "colorMenuCreator.row.base.tooltip"
+msgstr "基础：当前放在场景中的颜色，将作为菜单的默认颜色"
+
+msgid "colorMenuCreator.row.baseField.tooltip"
+msgstr "基础的 Prefab。如需更改，请使用“基础”栏或 Swap"
+
+msgid "colorMenuCreator.row.field.tooltip"
+msgstr "颜色变体 Prefab，或场景中的对象（包括实例上的修改一并读取）"
+
+msgid "colorMenuCreator.row.swap"
+msgstr "Swap"
+
+msgid "colorMenuCreator.row.swap.tooltip"
+msgstr "将场景中的基础替换为此 Prefab"
+
+msgid "colorMenuCreator.row.swap.sceneObject"
+msgstr "无法与场景中的对象替换。Swap 可用于 Prefab 资源的行"
+
+msgid "colorMenuCreator.row.remove.tooltip"
+msgstr "删除此颜色"
+
+msgid "colorMenuCreator.row.name.tooltip"
+msgstr "菜单项名称"
+
+msgid "colorMenuCreator.row.edit.tooltip"
+msgstr "编辑名称"
+
+msgid "colorMenuCreator.row.base"
+msgstr "基础"
+
+msgid "colorMenuCreator.row.noChange"
+msgstr "无变化"
+
+msgid "colorMenuCreator.row.noChange.tooltip"
+msgstr "此 Prefab 不会改变基础的任何材质。请确认它是同一服装的颜色变体。"
+
+#, csharp-format
+msgid "colorMenuCreator.row.unmatched.tooltip"
+msgstr "此 Prefab 的部分 Renderer 在基础中找不到，这些部分的颜色不会被应用：\n{0}"
+
+#, csharp-format
+msgid "colorMenuCreator.row.match.tooltip"
+msgstr "{0}/{1} 个 Renderer 已对应，与基础不同的材质槽 {2} 个"
+
+msgid "colorMenuCreator.swap.confirmTitle"
+msgstr "替换 Prefab"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.confirmMessage"
+msgstr "要将场景中的“{0}”替换为“{1}”吗？"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.materialOverrides"
+msgstr "为显示新颜色，将还原实例上 {0} 个 Renderer 的材质覆盖。其他覆盖会保留。"
+
+msgid "colorMenuCreator.swap.existingMenu"
+msgstr "该服装已有 Color Menu。菜单的默认颜色会变为新 Prefab 的颜色，如有需要请重新创建菜单。"
+
+msgid "colorMenuCreator.swap.confirmOk"
+msgstr "替换"
+
+#, csharp-format
+msgid "colorMenuCreator.swap.failed"
+msgstr "无法替换 Prefab：{0}"
+
+msgid "colorMenuCreator.preview"
+msgstr "预览"
+
+msgid "colorMenuCreator.preview.prev.tooltip"
+msgstr "上一个"
+
+msgid "colorMenuCreator.preview.next.tooltip"
+msgstr "下一个"
+
+msgid "colorMenuCreator.preview.unavailable"
+msgstr "预览需要 NDMF 1.11.0 或更高版本。"
+
+msgid "colorMenuCreator.preview.needBase"
+msgstr "指定基础后即可预览颜色。"
+
+msgid "colorMenuCreator.preview.needColor"
+msgstr "添加颜色变体 Prefab 后即可预览。"
+
+#, csharp-format
+msgid "colorMenuCreator.preview.baseChoice"
+msgstr "{0}（基础）"
+
+#, csharp-format
+msgid "colorMenuCreator.preview.position"
+msgstr "{0}（{1}/{2}）"
+
+msgid "colorMenuCreator.preview.nodeName"
+msgstr "Color Menu Creator 预览"
+
+msgid "colorMenuCreator.menu"
+msgstr "菜单"
+
+msgid "colorMenuCreator.stats.textureMemory"
+msgstr "纹理内存"
+
+msgid "colorMenuCreator.stats.materialSlots"
+msgstr "材质槽数"
+
+msgid "colorMenuCreator.stats.materialSlots.tooltip"
+msgstr "与 VRChat 性能等级的 Material Slots 计算方式相同（包括粒子和 Trail / Line），与 Mesh Info Display 的值一致。“颜色切换对象”是勾选的颜色会改变材质的网格的槽数。"
+
+#, csharp-format
+msgid "colorMenuCreator.stats.slotsValue"
+msgstr "{0}（其中颜色切换对象 {1}）"
+
+msgid "colorMenuCreator.stats.mergeNote"
+msgstr "颜色切换对象的网格不会被 AAO: Avatar Optimizer 的 Trace and Optimize 自动合并，因此构建后槽数不会减少。菜单制作完成后，一起选择这些网格并使用右键“Create Merge Skinned Mesh (Exclude Object Toggle)”合并，即可在不破坏颜色切换的情况下降低负载。通过 MA Object Toggle 以外的方式（如动画器）开关的网格合并后将无法切换，请不要选择它们。"
+
+msgid "colorMenuCreator.stats.mergeNoteNoAao"
+msgstr "颜色切换对象的网格不会被 AAO: Avatar Optimizer 的 Trace and Optimize 自动合并，因此构建后槽数不会减少。安装 AAO 后，可以使用右键“Create Merge Skinned Mesh (Exclude Object Toggle)”在不破坏颜色切换的情况下合并。"
+
+#, csharp-format
+msgid "colorMenuCreator.stats.value"
+msgstr "{0}（仅基础 {1}）"
+
+msgid "colorMenuCreator.stats.textureMemory.tooltip"
+msgstr "将勾选的颜色加入菜单时此服装的纹理内存估算值。加入菜单的颜色的纹理都会包含在构建中。根据各纹理的尺寸、Mipmap 以及当前构建目标的格式计算。"
+
+msgid "colorMenuCreator.menu.advanced"
+msgstr "高级设置"
+
+msgid "colorMenuCreator.menu.method"
+msgstr "生成方式"
+
+msgid "colorMenuCreator.menu.method.tooltip"
+msgstr "用于切换材质的 Modular Avatar 组件"
+
+msgid "colorMenuCreator.method.setter"
+msgstr "Material Setter"
+
+msgid "colorMenuCreator.method.setterAllSlots"
+msgstr "Material Setter（所有槽位）"
+
+msgid "colorMenuCreator.method.swap"
+msgstr "Material Swap"
+
+msgid "colorMenuCreator.method.swapPerObject"
+msgstr "Material Swap（按对象）"
+
+msgid "colorMenuCreator.bits.reduce"
+msgstr "减少参数位数"
+
+msgid "colorMenuCreator.bits.reduce.tooltip"
+msgstr "以少于通常 8 位的位数同步菜单参数（需要 Modular Avatar 1.19.0 或更高版本）。"
+
+msgid "colorMenuCreator.bits.width"
+msgstr "位数"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.option"
+msgstr "{0} 位"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.required"
+msgstr "{0} 种颜色 → 需要 {1} 位。"
+
+#, csharp-format
+msgid "colorMenuCreator.bits.capacity"
+msgstr "{0} 位：最多 {1} 种颜色（还可添加 {2} 种）"
+
+msgid "colorMenuCreator.bits.default"
+msgstr "关闭时以 8 位同步。"
+
+msgid "colorMenuCreator.bits.requiresMA"
+msgstr "减少位数需要 Modular Avatar 1.19.0 或更高版本。"
+
+msgid "colorMenuCreator.bits.fitsInBool"
+msgstr "颜色在 2 种以下时参数为 Bool（1 位），无需减少。"
+
+msgid "colorMenuCreator.create"
+msgstr "创建颜色切换菜单"
+
+msgid "colorMenuCreator.create.needBase"
+msgstr "请先指定基础。"
+
+msgid "colorMenuCreator.create.needColor"
+msgstr "请至少勾选一个要加入菜单的颜色变体 Prefab。"
+
+msgid "colorMenuCreator.create.willReplace"
+msgstr "将重新创建现有的 Color Menu。"
+
+msgid "colorMenuCreator.create.replaceTitle"
+msgstr "重新创建 Color Menu"
+
+#, csharp-format
+msgid "colorMenuCreator.create.replaceMessage"
+msgstr "“{0}”已有 Color Menu。要删除并新建吗？"
+
+msgid "colorMenuCreator.create.replaceOk"
+msgstr "重新创建"
+
+#, csharp-format
+msgid "colorMenuCreator.create.failed"
+msgstr "无法创建颜色切换菜单：{0}"
