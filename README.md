@@ -141,9 +141,13 @@ Access: Right-click an FBX in the Project window `Kanameliser Editor Plus > Copy
 
 Automatically generates color change menus using Modular Avatar's material control components. Create color change menus from color variation prefabs in just a few clicks, with support for simultaneous generation from multiple prefabs.
 
-Requirement: [Modular Avatar](https://modular-avatar.nadena.dev/) 1.13.0 or higher
+Requirement: [Modular Avatar](https://modular-avatar.nadena.dev/) 1.13.0 or higher (the Color Menu Creator preview needs NDMF 1.11.0 or higher, and reducing the parameter bit count needs Modular Avatar 1.19.0 or higher)
 
 #### Usage
+
+**Color Menu Creator (recommended)**: Place the base outfit under your avatar, then right-click it → `Open Color Menu Creator...`. Drag and drop the color variation prefabs (or objects recolored in the scene) to compare the colors on the outfit in the scene (NDMF preview), and `Swap` the outfit in the scene to the color you like. Menu item names are derived from the prefab names; check the colors to include, adjust the order and names, then click `Create Color Menu`. The window estimates the texture memory of the outfit with the checked colors and shows its material slots, including those of the meshes the menu changes, with a note that AAO does not merge them automatically. You can also choose the generation method and the parameter bit count.
+
+**With right-click commands only**:
 
 1. Select color variation prefabs → Right-click → `Copy Color Variants` (multiple selection supported)
 2. Select target outfit → Right-click → `Create Color Menu` (this item appears after copying)
@@ -204,7 +208,7 @@ When the same material (or an empty slot) occurs more than once, the slot order 
 
 Material Setter / Material Swap generate material replacement animations at build time, so meshes targeted by a color change menu are excluded from automatic mesh merging by AAO: Avatar Optimizer's Trace and Optimize and cost extra draw calls. When you can spare the effort, merge the target meshes with [Merge Skinned Mesh (Color Menu Safe)](#merge-skinned-mesh-color-menu-safe) to reduce the load without breaking the color change menu.
 
-Access: Right-click in Hierarchy `Kanameliser Editor Plus > Copy Color Variants / Create Color Menu / Advanced / [How to Create Color Menu] / Add Material Slot Remapping`
+Access: Right-click in Hierarchy `Kanameliser Editor Plus > Open Color Menu Creator... / Copy Color Variants / Create Color Menu / Advanced / [How to Create Color Menu] / Add Material Slot Remapping`
 
 ### Merge Skinned Mesh (Color Menu Safe)
 
