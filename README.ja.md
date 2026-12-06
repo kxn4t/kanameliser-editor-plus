@@ -245,6 +245,17 @@ MA Object Toggleとの組み合わせ用に2つのバリエーションがあり
 
 アクセス: ヒエラルキー右クリック `Kanameliser Editor Plus > Create Merge Skinned Mesh (Color Menu Safe) / (From Object Toggle) / (Exclude Object Toggle)`
 
+### MA Menu Group Converter
+
+Modular Avatar の MA Menu Item（タイプが SubMenu のもの）と MA Menu Group を相互に変換します。サブメニューにまとめていた項目を親メニューにそのまま並べたいとき（またはその逆）に、コンポーネントを設定し直す必要がありません。
+
+- 子オブジェクトのメニュー項目はそのままで、このオブジェクトのコンポーネントだけを付け替え
+- 引用元オブジェクトと、コンポーネントの並び順での位置を引き継ぎ。MA Menu Item のアイコン・表示名・パラメーター名は MA Menu Group にないため消える
+- Expressions Menu アセットを使うサブメニューは変換不可。先に「オブジェクトに展開」で子オブジェクトに展開する
+- Undo 1 回で元に戻せる
+
+アクセス: MA Menu Item／MA Menu Group のコンポーネントヘッダーの ⋮ → `Kanameliser Editor Plus > Convert to MA Menu Group / Convert to MA Menu Item (Submenu)`
+
 ### AO Bounds Setter
 
 複数メッシュのAnchor Override、Root Bone、Boundsを一括設定します。衣装製作やアバター制作時に便利です。

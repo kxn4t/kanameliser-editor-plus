@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Objects in the scene can be colors too, read with the material changes made on the instance (Swap is not available for them)
   - Shows the estimated texture memory of the outfit with the checked colors next to the base alone, and the outfit's material slots including those of the meshes the menu changes. Since AAO: Avatar Optimizer does not merge those meshes automatically, the window suggests merging them with `Create Merge Skinned Mesh (Exclude Object Toggle)`
   - The menu parameter can be synced with fewer bits than the usual 8 (Modular Avatar 1.19.0 or later); the window shows the bits needed and how many more colors fit
+- **MA Menu Group Converter** — Added `Convert to MA Menu Group` and `Convert to MA Menu Item (Submenu)` to the ⋮ menu of the MA Menu Item and MA Menu Group components. They swap a submenu built from child objects for an MA Menu Group, which lists the same items directly in the parent menu, and back. The source object override and the component's place are kept.
 
 ### Changed
 
@@ -38,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - シーン上のオブジェクトも色として使え、インスタンスでのマテリアルの変更も含めて読み取ります（Swap は使えません）
   - チェックした色を入れたときの、この衣装のテクスチャメモリの見積もりをベースだけの場合と並べて表示し、マテリアルスロット数とそのうち色変更の対象の分も表示します。色変更の対象のメッシュは AAO: Avatar Optimizer で自動統合されないため、`Create Merge Skinned Mesh (Exclude Object Toggle)` での統合を案内します
   - メニューのパラメーターを、通常の 8 ビットより少ないビット数で同期できます（Modular Avatar 1.19.0 以上）。必要なビット数と、あと何色追加できるかが表示されます
+- **MA Menu Group Converter** — MA Menu Item と MA Menu Group のコンポーネントの ⋮ メニューに `Convert to MA Menu Group`／`Convert to MA Menu Item (Submenu)` を追加しました。子オブジェクトから作るサブメニューと、同じ項目を親メニューにそのまま並べる MA Menu Group を相互に変換します。引用元オブジェクトとコンポーネントの位置は引き継ぎます。
 
 ### 変更
 
