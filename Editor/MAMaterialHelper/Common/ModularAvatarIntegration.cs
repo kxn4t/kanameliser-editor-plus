@@ -420,7 +420,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
         /// <summary>
         /// Configures a MenuItem as a submenu using InitSettings + custom overrides
         /// </summary>
-        private static void ConfigureMenuItemAsSubmenu(ModularAvatarMenuItem menuItem, string name)
+        internal static void ConfigureMenuItemAsSubmenu(ModularAvatarMenuItem menuItem, string name)
         {
             // Try to use InitSettings first for proper initialization
             bool initSuccess = TryInitializeMenuItem(menuItem);
