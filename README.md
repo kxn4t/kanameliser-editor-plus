@@ -247,6 +247,17 @@ A material is excluded when any Material Setter / Material Swap changes only som
 
 Access: Right-click in Hierarchy `Kanameliser Editor Plus > Create Merge Skinned Mesh (Color Menu Safe) / (From Object Toggle) / (Exclude Object Toggle)`
 
+### MA Menu Group Converter
+
+Converts a Modular Avatar MA Menu Item of type SubMenu into an MA Menu Group, and back, so the items of a submenu can be listed directly in the parent menu (or put back into a submenu) without setting the components up again.
+
+- The menu items of the child objects stay as they are; only the component on the object is replaced
+- Source object override and the place in the component list are kept. The icon, name and parameter of the MA Menu Item are dropped, since an MA Menu Group has none
+- A submenu that uses an Expressions Menu asset cannot be converted; expand it with `Extract to objects` first
+- A single Undo reverts it
+
+Access: ⋮ on the MA Menu Item / MA Menu Group component header → `Kanameliser Editor Plus > Convert to MA Menu Group / Convert to MA Menu Item (Submenu)`
+
 ### AO Bounds Setter
 
 Batch configure Anchor Override, Root Bone, and Bounds for multiple meshes. Useful for outfit creation and avatar setup.

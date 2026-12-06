@@ -38,6 +38,9 @@ features:
   - title: Merge Skinned Mesh (Color Menu Safe)
     details: Auto-configure an AAO Merge Skinned Mesh that keeps color change menus working.
     link: /en/features/color-menu-safe-merge
+  - title: MA Menu Group Converter
+    details: Convert an MA Menu Item submenu into an MA Menu Group and back from the component's ⋮ menu.
+    link: /en/features/menu-group-converter
   - title: Component Manager
     details: Lists all components on selected objects and their children. Filter, multi-select, and batch delete.
     link: /en/features/component-manager
