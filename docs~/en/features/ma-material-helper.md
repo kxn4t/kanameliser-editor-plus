@@ -28,6 +28,19 @@ A "Color Menu" is created under the outfit. The window can also be opened from `
 | Preview | Shows the selected color on the base in the scene with an NDMF preview. Clicking a row also selects it |
 | Swap | Replaces the base in the scene with the row's Prefab |
 
+#### When object names differ {#name-affixes}
+
+The objects of a color Prefab are matched to those of the base by name. When only the color Prefabs' object names carry an extra word such as the outfit name (`Hat` in the base, `Hat_Outfit` in the colors), which can happen after converting an outfit for another avatar, some objects may not be matched correctly.
+
+When many object names of the base or of a color Prefab start or end with the same word, the word is suggested below the preview. Click it, and the word is removed from the start or end of the object names of both the base and the colors before they are matched; the Match column and the preview update right away. Only words that actually let more objects match by name are suggested. Even without ⚠ in the Match column, some objects may have been paired with another object of a similar name, so give a suggestion a try when one appears.
+
+If no word is suggested, enter it (`Outfit` here) in "Match exclusions" in the menu's advanced settings and press Enter. While words are given, they are shown below the preview, as in "Match exclusions: Outfit".
+
+- Separators (`_` `-` `.` space) and brackets (as in `Hat (Outfit)`) around the word go with it. Case is ignored
+- Separate several words with commas
+- Objects with identical names are matched first
+- When the window is opened again on another outfit from the right-click menu and the list starts over, the words are cleared too
+
 #### Using objects in the scene as colors
 
 Objects dragged in from the Hierarchy are read as colors with the material changes made on the instance, so color tweaks that were never saved as a Prefab can go into the menu as they are.
@@ -67,6 +80,7 @@ The advanced settings offer:
 | --- | --- |
 | Method | Material Setter (default), Material Setter (All Slots), Material Swap, Material Swap (Per Object). The same methods as the right-click commands |
 | Reduce the parameter bit count | Syncs the menu parameter with fewer bits than the usual 8 (Modular Avatar 1.19.0 or higher). Shows the bits needed and how many more colors fit in the chosen bit count |
+| Match exclusions | Words removed from the start or end of object names before matching them. See [When object names differ](#name-affixes) |
 
 The bits needed depend on the number of colors, the base included.
 
