@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-08
+
 ### Added
 
 - **MA Material Helper** — Color Menu Creator can now ignore words at the start or end of object names when matching the color Prefabs to the base (`Match exclusions`). Use it when only the color Prefabs' object names carry an extra word such as the outfit name (`Hat_Outfit` for `Hat`), which could leave objects unmatched or matched to the wrong mesh. Words that would let more objects match by name are suggested.
