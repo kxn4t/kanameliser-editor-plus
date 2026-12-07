@@ -21,9 +21,14 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         //   ≡ ☑   Red    ✎ [Outfit_Red    ⊙]  12/12  [Swap] [×]
         //   ≡ ☐   Blue   ✎ [Outfit_Blue   ⊙]  12/12  [Swap] [×]   ← previewed only, not in the menu
         //   Preview  [Red (2/3) ▼] [◀] [▶]
+        //            Match exclusions: Outfit                                 ← only with words given
+        //            [Object names may carry an extra word... [+ Karin]]      ← only with suggestions
         //
         // Rows are in menu order and rebuilt from _entries on every refresh. Dragging the ≡ handle
         // reorders them; Prefabs (or scene objects) dropped anywhere on the section are added.
+        //
+        // The words to ignore in object names are rarely needed, so their field sits in the menu
+        // section's Advanced foldout; this section only shows the words in effect and the suggestions.
         // ────────────────────────────────────────────────
 
         private const string HandleGlyph = "≡";
@@ -31,11 +36,24 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         private const string PencilGlyph = "✎";
         private const string CrossGlyph = "×";
 
+        /// <summary>
+        /// Comma-separated words removed from the start and end of object names before matching (see
+        /// <see cref="NameAffixTrimmer"/>). They belong to the outfit, so a new list starts without them.
+        /// </summary>
+        [SerializeField] private string _ignoredNameWords = "";
+
         private VisualElement _listSection;
         private VisualElement _listContainer;
         private Label _listPlaceholder;
         private Label _listAlert;
         private Label _sceneSourceNote;
+        private TextField _ignoredWordsField;
+        private Label _ignoredWordsInEffect;
+        private VisualElement _suggestionBox;
+        private VisualElement _suggestionButtons;
+
+        /// <summary>Trimmer for <see cref="_ignoredNameWords"/>; null when no word is given.</summary>
+        private NameAffixTrimmer NameTrimmer => NameAffixTrimmer.Parse(_ignoredNameWords);
 
         /// <summary>Row being reordered by its handle, or null.</summary>
         private VisualElement _draggingRow;
@@ -77,9 +95,109 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             _listSection.Add(_sceneSourceNote);
 
             CreatePreviewRow(_listSection);
+            CreateIgnoredWordsNotes(_listSection);
 
             RegisterPrefabDrop();
             container.Add(_listSection);
+        }
+
+        /// <summary>
+        /// Field for the words to ignore in object names, for colors whose objects carry an extra word the
+        /// base lacks (e.g. the outfit name added to every name). Placed in the Advanced foldout by
+        /// <see cref="CreateMenuSettingsSection"/>. Applied when Enter is pressed or the field is left.
+        /// </summary>
+        private void CreateIgnoredWordsRow(VisualElement container)
+        {
+            var row = CreateSettingsRow(Localization.S("colorMenuCreator.colors.ignoredWords"), out var fieldArea);
+            row.AddToClassList("ignored-words-row");
+            row.tooltip = Localization.S("colorMenuCreator.colors.ignoredWords.tooltip");
+
+            _ignoredWordsField = new TextField { isDelayed = true };
+            _ignoredWordsField.AddToClassList("settings-field");
+            _ignoredWordsField.SetValueWithoutNotify(_ignoredNameWords);
+            _ignoredWordsField.RegisterValueChangedCallback(evt => SetIgnoredNameWords(evt.newValue));
+            fieldArea.Add(_ignoredWordsField);
+
+            container.Add(row);
+        }
+
+        /// <summary>
+        /// Below the preview: the words in effect (their field may be folded away) and the suggested words.
+        /// </summary>
+        private void CreateIgnoredWordsNotes(VisualElement container)
+        {
+            _ignoredWordsInEffect = new Label
+            {
+                tooltip = Localization.S("colorMenuCreator.colors.ignoredWords.inEffect.tooltip"),
+            };
+            _ignoredWordsInEffect.AddToClassList("hint-label");
+            _ignoredWordsInEffect.AddToClassList("settings-sub");
+            _ignoredWordsInEffect.AddToClassList("ignored-words-in-effect");
+            _ignoredWordsInEffect.style.display = DisplayStyle.None;
+            container.Add(_ignoredWordsInEffect);
+
+            // Words that would let more objects match by name, one button each
+            _suggestionBox = new VisualElement();
+            _suggestionBox.AddToClassList("info-box");
+            _suggestionBox.AddToClassList("settings-sub");
+            _suggestionBox.AddToClassList("ignored-words-suggestion");
+            var suggestionText = new Label(Localization.S("colorMenuCreator.colors.ignoredWords.suggestion"));
+            suggestionText.AddToClassList("ignored-words-suggestion-text");
+            _suggestionBox.Add(suggestionText);
+            _suggestionButtons = new VisualElement();
+            _suggestionButtons.AddToClassList("ignored-words-suggestion-buttons");
+            _suggestionBox.Add(_suggestionButtons);
+            _suggestionBox.style.display = DisplayStyle.None;
+            container.Add(_suggestionBox);
+        }
+
+        internal void SetIgnoredNameWords(string words)
+        {
+            _ignoredNameWords = words?.Trim() ?? "";
+            _ignoredWordsField?.SetValueWithoutNotify(_ignoredNameWords);
+            RefreshAll();
+        }
+
+        internal void AddIgnoredWord(string word)
+        {
+            SetIgnoredNameWords(string.IsNullOrWhiteSpace(_ignoredNameWords) ? word : _ignoredNameWords + ", " + word);
+        }
+
+        /// <summary>
+        /// Shows the words in effect and offers the words <see cref="NameAffixSuggester"/> finds for the
+        /// listed colors.
+        /// </summary>
+        private void RefreshIgnoredWordSuggestions()
+        {
+            if (_suggestionBox == null) return;
+
+            var trimmer = NameTrimmer;
+            _ignoredWordsInEffect.text = trimmer != null
+                ? Localization.S("colorMenuCreator.colors.ignoredWords.inEffect", string.Join(", ", trimmer.Words))
+                : "";
+            _ignoredWordsInEffect.style.display = trimmer != null ? DisplayStyle.Flex : DisplayStyle.None;
+
+            var colors = _entries
+                .Where(e => e.prefab != null && e.scanned != null && !IsBaseEntry(e))
+                .Select(e => e.scanned)
+                .ToList();
+            var suggestions = HasValidBase
+                ? NameAffixSuggester.Suggest(_base, colors, _ignoredNameWords)
+                : new List<NameAffixSuggestion>();
+
+            _suggestionButtons.Clear();
+            foreach (var suggestion in suggestions)
+            {
+                string word = suggestion.Word;
+                var button = new Button(() => AddIgnoredWord(word))
+                {
+                    text = "+ " + word,
+                    tooltip = Localization.S("colorMenuCreator.colors.ignoredWords.suggestion.tooltip", suggestion.GainPerColor),
+                };
+                button.AddToClassList("ignored-words-suggestion-button");
+                _suggestionButtons.Add(button);
+            }
+            _suggestionBox.style.display = suggestions.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         private void OnAddClicked()
@@ -624,6 +742,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         private void RecomputeMatches()
         {
             bool namesStale = false;
+            var nameTrimmer = NameTrimmer;
             foreach (var entry in _entries)
             {
                 if (entry.prefab == null)
@@ -643,7 +762,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
                 }
 
                 entry.match = HasValidBase && !IsBaseEntry(entry)
-                    ? ColorVariantMatch.Compute(_base, entry.scanned)
+                    ? ColorVariantMatch.Compute(_base, entry.scanned, nameTrimmer)
                     : null;
             }
 

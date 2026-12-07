@@ -1075,6 +1075,26 @@ msgstr "{0}개는 추가하지 않았습니다. 베이스 자체, 베이스 안�
 msgid "colorMenuCreator.colors.sceneInAvatar"
 msgstr "{0}은(는) 아바타 안에 있어 이대로는 아바타와 함께 빌드됩니다. 메뉴를 만든 뒤 아바타 밖으로 옮기거나 삭제하세요."
 
+msgid "colorMenuCreator.colors.ignoredWords"
+msgstr "매칭 제외"
+
+msgid "colorMenuCreator.colors.ignoredWords.tooltip"
+msgstr "베이스와 색상 양쪽의 오브젝트 이름에서 앞이나 뒤에 붙은 이 단어들을 제거한 뒤 대응시킵니다. 이름이 같은 오브젝트가 있으면 그쪽을 우선합니다. 여러 단어는 쉼표로 구분합니다.\n예: 색상 Prefab의 오브젝트 이름에 'Hat_Outfit'처럼 의상 이름이 붙어 있으면 'Outfit'"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.inEffect"
+msgstr "매칭 제외: {0}"
+
+msgid "colorMenuCreator.colors.ignoredWords.inEffect.tooltip"
+msgstr "대응시킬 때 오브젝트 이름의 앞이나 뒤에서 제거하는 단어입니다. 메뉴의 '고급 설정'에서 변경할 수 있습니다."
+
+msgid "colorMenuCreator.colors.ignoredWords.suggestion"
+msgstr "오브젝트 이름의 앞이나 뒤에 불필요한 단어가 붙어 있을 수 있습니다."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.suggestion.tooltip"
+msgstr "클릭하여 추가합니다. 이름이 일치하는 오브젝트가 색상당 최대 {0}개 늘어납니다."
+
 msgid "colorMenuCreator.row.include.tooltip"
 msgstr "메뉴에 포함. 체크를 해제한 색상도 미리보기와 Swap에는 사용할 수 있습니다"
 
@@ -1119,7 +1139,7 @@ msgstr "이 Prefab으로는 베이스의 머티리얼이 바뀌지 않습니다.
 
 #, csharp-format
 msgid "colorMenuCreator.row.unmatched.tooltip"
-msgstr "이 Prefab의 Renderer 일부를 베이스에서 찾을 수 없어 해당 부분의 색상은 적용되지 않습니다:\n{0}"
+msgstr "이 Prefab의 Renderer 일부를 베이스에서 찾을 수 없어 해당 부분의 색상은 적용되지 않습니다:\n{0}\n\n이름의 앞이나 뒤에 붙은 단어만 다르다면 '고급 설정'의 '매칭 제외'에 입력하면 대응됩니다."
 
 #, csharp-format
 msgid "colorMenuCreator.row.match.tooltip"

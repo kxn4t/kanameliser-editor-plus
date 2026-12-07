@@ -12,6 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **MA Material Helper** — Color Menu Creator can now ignore words at the start or end of object names when matching the color Prefabs to the base (`Match exclusions`). Use it when only the color Prefabs' object names carry an extra word such as the outfit name (`Hat_Outfit` for `Hat`), which could leave objects unmatched or matched to the wrong mesh. Words that would let more objects match by name are suggested.
+
+---
+
+### 追加
+
+- **MA Material Helper** — Color Menu Creator で、オブジェクト名の先頭や末尾に付いた語を取り除いてから、色違いの Prefab とベースを対応付けられるようにしました（「マッチング除外」）。色違いの Prefab のオブジェクト名にだけ衣装名などの語が付いていて（`Hat` に対して `Hat_Outfit` など）、オブジェクトが対応付けられなかったり、別のメッシュに対応付けられたりするときに使います。取り除くと名前が一致するオブジェクトが増える語は、候補として表示します。
+
 ## [1.4.0] - 2026-12-06
 
 ### Added

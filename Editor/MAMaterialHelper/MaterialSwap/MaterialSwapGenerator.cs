@@ -88,16 +88,17 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
         /// Set when the group needs a swap Material Swap cannot express (one source material swapped to
         /// different materials within an object); null otherwise.
         /// </param>
+        /// <param name="nameTrimmer">Words to ignore in object names when matching (Color Menu Creator); null for none.</param>
         internal static GameObject CreateColorVariation(Transform colorMenu, string colorName, int colorNumber,
             GameObject targetRoot, string parameterName, List<MaterialSetupData> group, bool perObject,
-            out int matchCount, out string limitationError)
+            out int matchCount, out string limitationError, NameAffixTrimmer nameTrimmer = null)
         {
             var colorVariation = perObject
                 ? CreateMenuToggleVariation(colorMenu, colorName, colorNumber, targetRoot.name, parameterName)
                 : CreateMaterialSwapVariation(colorMenu, colorName, colorNumber, targetRoot.name, parameterName);
             matchCount = perObject
-                ? SetupMaterialSwapsPerObjectForGroup(colorVariation, targetRoot, group, out limitationError)
-                : SetupMaterialSwapsForGroup(colorVariation, targetRoot, group, out limitationError);
+                ? SetupMaterialSwapsPerObjectForGroup(colorVariation, targetRoot, group, nameTrimmer, out limitationError)
+                : SetupMaterialSwapsForGroup(colorVariation, targetRoot, group, nameTrimmer, out limitationError);
             return colorVariation;
         }
 
@@ -326,7 +327,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
         /// Sets up material swaps for a specific group
         /// Returns the number of successful matches (errorMessage will be set if limitation was detected)
         /// </summary>
-        private static int SetupMaterialSwapsForGroup(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group, out string errorMessage)
+        private static int SetupMaterialSwapsForGroup(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group,
+            NameAffixTrimmer nameTrimmer, out string errorMessage)
         {
             errorMessage = null;
             var materialSwapData = new Dictionary<Material, MaterialSwapInfo>();
@@ -337,7 +339,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
             foreach (var sourceSetup in group)
             {
                 // Try to find matching object in target
-                var matchedTransform = ObjectMatcher.FindMatchingObject(targetRoot.transform, sourceSetup.objectName, sourceSetup.relativePath, sourceSetup.hierarchyDepth, sourceSetup.rootObjectName, matchedTargets, sourceSetup.rendererType);
+                var matchedTransform = ObjectMatcher.FindMatchingObject(targetRoot.transform, sourceSetup.objectName, sourceSetup.relativePath, sourceSetup.hierarchyDepth, sourceSetup.rootObjectName, matchedTargets, sourceSetup.rendererType, nameTrimmer);
                 if (matchedTransform == null)
                 {
                     Debug.LogWarning($"[MA Material Helper] Could not find match for '{sourceSetup.objectName}'");
@@ -472,7 +474,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
         /// Sets up material swaps with individual components per object for a specific group
         /// Returns the number of successful matches (errorMessage will be set if limitation was detected)
         /// </summary>
-        private static int SetupMaterialSwapsPerObjectForGroup(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group, out string errorMessage)
+        private static int SetupMaterialSwapsPerObjectForGroup(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group,
+            NameAffixTrimmer nameTrimmer, out string errorMessage)
         {
             errorMessage = null;
             int totalMatchCount = 0;
@@ -483,7 +486,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSwap
             foreach (var sourceSetup in group)
             {
                 // Try to find matching object in target
-                var matchedTransform = ObjectMatcher.FindMatchingObject(targetRoot.transform, sourceSetup.objectName, sourceSetup.relativePath, sourceSetup.hierarchyDepth, sourceSetup.rootObjectName, matchedTargets, sourceSetup.rendererType);
+                var matchedTransform = ObjectMatcher.FindMatchingObject(targetRoot.transform, sourceSetup.objectName, sourceSetup.relativePath, sourceSetup.hierarchyDepth, sourceSetup.rootObjectName, matchedTargets, sourceSetup.rendererType, nameTrimmer);
                 if (matchedTransform == null)
                 {
                     Debug.LogWarning($"[MA Material Helper] Could not find match for '{sourceSetup.objectName}'");

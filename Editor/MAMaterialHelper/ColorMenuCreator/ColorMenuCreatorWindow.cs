@@ -118,6 +118,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             {
                 _entries.Clear();
                 _previewEntry = null;
+                _ignoredNameWords = "";
+                _ignoredWordsField?.SetValueWithoutNotify("");
             }
             _base = root;
             SetBaseFieldAlert(null);
@@ -237,6 +239,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             RefreshBaseSection();
             RebuildRows();
             RefreshPreview();
+            RefreshIgnoredWordSuggestions();
             RefreshMenuSettings();
             RefreshCreateButton();
         }
@@ -432,7 +435,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             ColorMenuBuildResult result;
             try
             {
-                result = ColorMenuBuilder.Build(_base, items, Method, EffectiveBitWidth);
+                result = ColorMenuBuilder.Build(_base, items, Method, EffectiveBitWidth, NameTrimmer);
             }
             catch (Exception e)
             {

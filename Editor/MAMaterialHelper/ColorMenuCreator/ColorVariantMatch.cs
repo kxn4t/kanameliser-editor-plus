@@ -17,6 +17,12 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         /// <summary>Of those, the ones matched to a Renderer of the base instance.</summary>
         public int MatchedRendererCount { get; private set; }
 
+        /// <summary>
+        /// Of the matched ones, those whose names agree (see <see cref="NamesAgree"/>). The rest were paired
+        /// by a similar name only, which may be the wrong object.
+        /// </summary>
+        public int NameMatchedRendererCount { get; private set; }
+
         /// <summary>Material slots whose material differs from the base instance's current one.</summary>
         public int ChangedSlotCount { get; private set; }
 
@@ -38,7 +44,9 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         }
 
         /// <summary>Matches the scanned materials of a color Prefab against the base instance.</summary>
-        public static ColorVariantMatch Compute(GameObject baseRoot, List<MaterialSetupData> colorSetups)
+        /// <param name="nameTrimmer">Words to ignore in object names when matching; null for none.</param>
+        public static ColorVariantMatch Compute(GameObject baseRoot, List<MaterialSetupData> colorSetups,
+            NameAffixTrimmer nameTrimmer = null)
         {
             var result = new ColorVariantMatch();
             if (baseRoot == null || colorSetups == null) return result;
@@ -49,7 +57,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
                 result.SourceRendererCount++;
 
                 var matched = ObjectMatcher.FindMatchingObject(baseRoot.transform, setup.objectName,
-                    setup.relativePath, setup.hierarchyDepth, setup.rootObjectName, matchedTargets, setup.rendererType);
+                    setup.relativePath, setup.hierarchyDepth, setup.rootObjectName, matchedTargets, setup.rendererType, nameTrimmer);
                 var renderer = matched != null ? matched.GetComponent<Renderer>() : null;
                 if (renderer == null || renderer.sharedMaterials == null)
                 {
@@ -58,6 +66,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
                 }
 
                 result.MatchedRendererCount++;
+                if (NamesAgree(setup.objectName, matched.name, nameTrimmer)) result.NameMatchedRendererCount++;
 
                 var current = renderer.sharedMaterials;
                 if (!result.PreviewMaterials.TryGetValue(renderer, out var materials))
@@ -82,6 +91,21 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Whether two object names are the same apart from case, the ignored words and the suffixes
+        /// Unity or Blender add to duplicates ("Hat (1)", "Hat.001").
+        /// </summary>
+        internal static bool NamesAgree(string sourceName, string targetName, NameAffixTrimmer nameTrimmer)
+        {
+            if (nameTrimmer != null)
+            {
+                sourceName = nameTrimmer.Trim(sourceName);
+                targetName = nameTrimmer.Trim(targetName);
+            }
+            return string.Equals(ObjectMatcher.NormalizeName(sourceName), ObjectMatcher.NormalizeName(targetName),
+                System.StringComparison.OrdinalIgnoreCase);
         }
     }
 }

@@ -1074,6 +1074,26 @@ msgstr "{0} 件は追加しませんでした。ベース自身やベースの�
 msgid "colorMenuCreator.colors.sceneInAvatar"
 msgstr "{0} はアバターの中にあるため、このままではアバターと一緒にビルドされます。メニューを作ったら、アバターの外へ移すか削除してください。"
 
+msgid "colorMenuCreator.colors.ignoredWords"
+msgstr "マッチング除外"
+
+msgid "colorMenuCreator.colors.ignoredWords.tooltip"
+msgstr "ベースと色の両方のオブジェクト名から、先頭や末尾に付いたこれらの語を取り除いてから対応付けます。同じ名前のオブジェクトがあれば、そちらを優先します。複数の語はカンマで区切ります。\n例：色違いの Prefab のオブジェクト名に「Hat_Outfit」のように衣装名が付いているときは「Outfit」"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.inEffect"
+msgstr "マッチング除外：{0}"
+
+msgid "colorMenuCreator.colors.ignoredWords.inEffect.tooltip"
+msgstr "照合のときに、オブジェクト名の先頭や末尾から取り除いている語です。メニューの「詳細設定」で変更できます。"
+
+msgid "colorMenuCreator.colors.ignoredWords.suggestion"
+msgstr "オブジェクト名の先頭や末尾に、余分な語が付いているかもしれません。"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.suggestion.tooltip"
+msgstr "クリックして追加。名前が一致するオブジェクトが、1 色あたり最大 {0} 個増えます"
+
 msgid "colorMenuCreator.row.include.tooltip"
 msgstr "メニューに含める。チェックを外した色も、プレビューと Swap には使えます"
 
@@ -1118,7 +1138,7 @@ msgstr "この Prefab ではベースのマテリアルが変わりません。�
 
 #, csharp-format
 msgid "colorMenuCreator.row.unmatched.tooltip"
-msgstr "この Prefab の Renderer の一部がベースに見つからないため、その部分の色は反映されません：\n{0}"
+msgstr "この Prefab の Renderer の一部がベースに見つからないため、その部分の色は反映されません：\n{0}\n\n名前の先頭や末尾に付いた語が違うだけなら、詳細設定の「マッチング除外」に入れると対応付けられます。"
 
 #, csharp-format
 msgid "colorMenuCreator.row.match.tooltip"

@@ -22,6 +22,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         //   Method    [Material Setter ▼]
         //   Bits      ☐ Reduce the parameter bit count  [3 bits ▼]
         //             4 colors need 2 bits. / 3 bits: up to 8 colors (4 more)
+        //   Match exclusions  [Outfit             ]   (see the colors section)
         //
         // Rows share one label column (as the Batch Generator's output settings), also inside the
         // foldout, whose indent is removed in the USS.
@@ -158,6 +159,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             _bitNote.AddToClassList("info-box");
             _bitNote.AddToClassList("settings-sub");
             advanced.Add(_bitNote);
+
+            CreateIgnoredWordsRow(advanced);
 
             section.Add(advanced);
             container.Add(section);
