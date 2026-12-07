@@ -1075,6 +1075,26 @@ msgstr "{0} item(s) were not added. The base itself, objects inside it or contai
 msgid "colorMenuCreator.colors.sceneInAvatar"
 msgstr "{0} is inside an avatar and would be built with it. Once the menu is created, move it out of the avatar or delete it."
 
+msgid "colorMenuCreator.colors.ignoredWords"
+msgstr "Match exclusions"
+
+msgid "colorMenuCreator.colors.ignoredWords.tooltip"
+msgstr "Removes these words from the start or end of the object names of both the base and the colors before matching them. Objects with identical names are matched first. Separate words with commas.\nExample: if the objects of the color Prefabs carry the outfit name, as in 'Hat_Outfit', enter 'Outfit'."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.inEffect"
+msgstr "Match exclusions: {0}"
+
+msgid "colorMenuCreator.colors.ignoredWords.inEffect.tooltip"
+msgstr "Words removed from the start or end of object names when matching. Change them under Advanced in the menu section."
+
+msgid "colorMenuCreator.colors.ignoredWords.suggestion"
+msgstr "Object names may carry an extra word at their start or end."
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.suggestion.tooltip"
+msgstr "Click to add. Up to {0} more object(s) per color will match by name."
+
 msgid "colorMenuCreator.row.include.tooltip"
 msgstr "Include in the menu. Unchecked colors can still be previewed and swapped"
 
@@ -1119,7 +1139,7 @@ msgstr "This Prefab changes no material of the base. Check that it is a color va
 
 #, csharp-format
 msgid "colorMenuCreator.row.unmatched.tooltip"
-msgstr "Some Renderers of this Prefab were not found in the base, so their colors are not applied:\n{0}"
+msgstr "Some Renderers of this Prefab were not found in the base, so their colors are not applied:\n{0}\n\nIf the names differ only by a word at their start or end, enter it in 'Match exclusions' under Advanced to match them."
 
 #, csharp-format
 msgid "colorMenuCreator.row.match.tooltip"

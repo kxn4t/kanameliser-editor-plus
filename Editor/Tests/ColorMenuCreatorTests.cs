@@ -520,6 +520,75 @@ namespace Kanameliser.EditorPlus.Tests
             }
         }
 
+        [Test]
+        public void Window_IgnoredWords_MatchObjectsWhoseNamesCarryAnExtraWord()
+        {
+            var instance = PlaceOnAvatar(_base);
+
+            // A color whose objects all carry the outfit name, which the base's objects lack
+            var prefixed = new GameObject("Outfit_Prefixed");
+            _sceneObjects.Add(prefixed);
+            AddRenderer(prefixed.transform, "Outfit_Body", _redBody);
+            AddRenderer(prefixed.transform, "Outfit_Accessory", _redAcc);
+
+            var window = ScriptableObject.CreateInstance<ColorMenuCreatorWindow>();
+            try
+            {
+                window.CreateGUI();
+                window.SetBase(instance, startNewList: true);
+                window.AddSources(new List<GameObject> { prefixed });
+
+                var entry = (ColorEntry)window.rootVisualElement.Query(className: "color-row").ToList()[1].userData;
+                Assert.That(entry.match.MatchedRendererCount, Is.EqualTo(0));
+
+                // The shared word is offered
+                var suggestionBox = window.rootVisualElement.Q(className: "ignored-words-suggestion");
+                Assert.That(suggestionBox.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(suggestionBox.Query<Button>().ToList().Select(b => b.text), Is.EqualTo(new[] { "+ Outfit" }));
+
+                var inEffect = window.rootVisualElement.Q<Label>(className: "ignored-words-in-effect");
+                Assert.That(inEffect.style.display.value, Is.EqualTo(DisplayStyle.None));
+
+                window.AddIgnoredWord("Outfit");
+                // The field is in the Advanced foldout; the colors section shows the words in effect
+                var field = window.rootVisualElement.Q<Foldout>(className: "advanced-foldout")
+                    .Q(className: "ignored-words-row").Q<TextField>();
+                Assert.That(field.value, Is.EqualTo("Outfit"));
+                Assert.That(inEffect.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+                Assert.That(inEffect.text, Does.EndWith("Outfit"));
+                Assert.That(entry.match.MatchedRendererCount, Is.EqualTo(2));
+                Assert.That(suggestionBox.style.display.value, Is.EqualTo(DisplayStyle.None), "Nothing left to suggest");
+
+                window.AddIgnoredWord("Karin");
+                Assert.That(field.value, Is.EqualTo("Outfit, Karin"));
+                window.SetIgnoredNameWords(" outfit ");
+                Assert.That(field.value, Is.EqualTo("outfit"));
+                Assert.That(entry.match.MatchedRendererCount, Is.EqualTo(2));
+                Assert.That(entry.match.PreviewMaterials[instance.transform.Find("Body").GetComponent<Renderer>()],
+                    Is.EqualTo(new[] { _redBody }));
+
+                window.OnCreateClicked();
+
+                var item = ColorMenuBuilder.FindExistingMenu(instance).Find(entry.EffectiveName);
+                Assert.That(item, Is.Not.Null);
+                var setObjects = item.GetComponents<ModularAvatarMaterialSetter>().SelectMany(s => s.Objects).ToList();
+                Assert.That(setObjects.Select(o => (o.Object.Get(item).name, o.Material)), Is.EquivalentTo(new[]
+                {
+                    ("Body", _redBody),
+                    ("Accessory", _redAcc),
+                }));
+
+                // The words belong to the outfit: a new list starts without them
+                window.SetBase(PlaceOnAvatar(_green), startNewList: true);
+                Assert.That(field.value, Is.Empty);
+                Assert.That(inEffect.style.display.value, Is.EqualTo(DisplayStyle.None));
+            }
+            finally
+            {
+                Object.DestroyImmediate(window);
+            }
+        }
+
         // ── Helpers ──
 
         private GameObject PlaceOnAvatar(GameObject prefab)

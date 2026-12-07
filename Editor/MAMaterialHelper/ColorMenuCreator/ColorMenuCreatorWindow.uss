@@ -266,6 +266,29 @@
     margin-left: 110px;
 }
 
+/* Words ignored in object names: the field is in the Advanced foldout, the notes below the preview */
+.ignored-words-row {
+    margin-top: 4px;
+}
+
+/* The box is a plain element, so its label needs its own wrapping */
+.ignored-words-suggestion-text {
+    white-space: normal;
+}
+
+.ignored-words-suggestion-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.ignored-words-suggestion-button {
+    height: 20px;
+    margin: 0 4px 0 0;
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
 /* Menu settings: one label column for every row, the preview row's included */
 .settings-row {
     flex-direction: row;

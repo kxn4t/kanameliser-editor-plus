@@ -58,8 +58,9 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         }
 
         /// <param name="bitWidth">Int bit width to declare, or null to leave the type to Modular Avatar.</param>
+        /// <param name="nameTrimmer">Words to ignore in object names when matching; null for none.</param>
         public static ColorMenuBuildResult Build(GameObject baseRoot, IReadOnlyList<ColorMenuItemSpec> items,
-            ColorMenuMethod method, int? bitWidth)
+            ColorMenuMethod method, int? bitWidth, NameAffixTrimmer nameTrimmer = null)
         {
             var result = new ColorMenuBuildResult();
 
@@ -95,12 +96,12 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
                     case ColorMenuMethod.MaterialSwap:
                     case ColorMenuMethod.MaterialSwapPerObject:
                         MaterialSwapGenerator.CreateColorVariation(colorMenu, item.Name, colorNumber, baseRoot, parameterName,
-                            item.Colors, method == ColorMenuMethod.MaterialSwapPerObject, out matches, out string limitation);
+                            item.Colors, method == ColorMenuMethod.MaterialSwapPerObject, out matches, out string limitation, nameTrimmer);
                         if (!string.IsNullOrEmpty(limitation)) result.Warnings.Add(limitation);
                         break;
                     default:
                         MaterialSetterGenerator.CreateColorVariation(colorMenu, item.Name, colorNumber, baseRoot, parameterName,
-                            item.Colors, skipUnchanged: method == ColorMenuMethod.MaterialSetter, out matches);
+                            item.Colors, skipUnchanged: method == ColorMenuMethod.MaterialSetter, out matches, nameTrimmer);
                         break;
                 }
 

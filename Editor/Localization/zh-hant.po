@@ -1074,6 +1074,26 @@ msgstr "有 {0} 項未新增。基礎本身、基礎內部或包含基礎的物�
 msgid "colorMenuCreator.colors.sceneInAvatar"
 msgstr "{0} 位於 Avatar 內，維持現狀會與 Avatar 一起建置。建立選單後，請將其移出 Avatar 或刪除。"
 
+msgid "colorMenuCreator.colors.ignoredWords"
+msgstr "比對排除"
+
+msgid "colorMenuCreator.colors.ignoredWords.tooltip"
+msgstr "先從基礎和顏色兩側的物件名稱中去除開頭或結尾的這些詞，再進行對應。有同名物件時優先使用同名物件。多個詞以逗號分隔。\n例：顏色 Prefab 的物件名稱像「Hat_Outfit」這樣帶有服裝名稱時，輸入「Outfit」"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.inEffect"
+msgstr "比對排除：{0}"
+
+msgid "colorMenuCreator.colors.ignoredWords.inEffect.tooltip"
+msgstr "對應時從物件名稱的開頭或結尾去除的詞。可在選單的「進階設定」中變更。"
+
+msgid "colorMenuCreator.colors.ignoredWords.suggestion"
+msgstr "物件名稱的開頭或結尾可能帶有多餘的詞。"
+
+#, csharp-format
+msgid "colorMenuCreator.colors.ignoredWords.suggestion.tooltip"
+msgstr "點擊新增。每種顏色中名稱一致的物件最多增加 {0} 個。"
+
 msgid "colorMenuCreator.row.include.tooltip"
 msgstr "加入選單。取消勾選的顏色仍可用於預覽和 Swap"
 
@@ -1118,7 +1138,7 @@ msgstr "此 Prefab 不會改變基礎的任何材質。請確認它是同一件�
 
 #, csharp-format
 msgid "colorMenuCreator.row.unmatched.tooltip"
-msgstr "此 Prefab 的部分 Renderer 在基礎中找不到，這些部分的顏色不會套用：\n{0}"
+msgstr "此 Prefab 的部分 Renderer 在基礎中找不到，這些部分的顏色不會套用：\n{0}\n\n如果名稱只是開頭或結尾的詞不同，將該詞填入「進階設定」中的「比對排除」即可對應。"
 
 #, csharp-format
 msgid "colorMenuCreator.row.match.tooltip"

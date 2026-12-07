@@ -40,6 +40,33 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
 
         private static readonly Regex TrailingSeparators = new Regex(@"[_\-\.\s]+$", RegexOptions.Compiled);
 
+        /// <summary>Open <see cref="MuteLogs"/> scopes; logging is off while any is open.</summary>
+        private static int _muteDepth;
+
+        private static bool VerboseLogs => MAMaterialHelperDebug.VerboseMatchingLogs && _muteDepth == 0;
+
+        /// <summary>
+        /// Silences every log of the matcher, the "No match found" notes included, until disposed. For trial
+        /// matches the user did not ask for, such as testing candidate words to suggest.
+        /// </summary>
+        internal static IDisposable MuteLogs()
+        {
+            _muteDepth++;
+            return new MuteScope();
+        }
+
+        private sealed class MuteScope : IDisposable
+        {
+            private bool _disposed;
+
+            public void Dispose()
+            {
+                if (_disposed) return;
+                _disposed = true;
+                _muteDepth--;
+            }
+        }
+
         /// <summary>
         /// Finds a matching object in the target hierarchy with 5-tier matching.
         /// P1: Exact path + name, P2: Same depth + exact name,
@@ -60,12 +87,23 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
         /// Optional renderer type name (e.g. "SkinnedMeshRenderer", "MeshRenderer").
         /// When non-empty, candidates are filtered to match this renderer type.
         /// </param>
-        public static Transform FindMatchingObject(Transform root, string objectName, string sourceRelativePath, int sourceDepth = 0, string sourceRootName = "", HashSet<Transform> matchedTargets = null, string sourceRendererType = "")
+        /// <param name="nameTrimmer">
+        /// Optional words to ignore at the start and end of names, on both sides. Identical names are
+        /// matched first (P1-P4); only when none is found are the names compared with the words removed
+        /// (P1-P5 again), so a name that only becomes equal once trimmed never wins over an identical one.
+        /// </param>
+        public static Transform FindMatchingObject(Transform root, string objectName, string sourceRelativePath, int sourceDepth = 0, string sourceRootName = "", HashSet<Transform> matchedTargets = null, string sourceRendererType = "", NameAffixTrimmer nameTrimmer = null)
         {
             if (root == null) return null;
 
-            if (MAMaterialHelperDebug.VerboseMatchingLogs)
-                Debug.Log($"[MA Material Helper] MATCH: Looking for '{objectName}' (path: '{sourceRelativePath}', depth: {sourceDepth}, root: '{sourceRootName}') in '{root.name}'");
+            // Names the tiers compare: the source's own, or with the ignored words removed
+            string matchName = nameTrimmer != null ? nameTrimmer.Trim(objectName) : objectName;
+            string matchPath = nameTrimmer != null ? nameTrimmer.TrimPath(sourceRelativePath) : sourceRelativePath;
+            string matchRootName = nameTrimmer != null ? nameTrimmer.Trim(sourceRootName) : sourceRootName;
+
+            if (VerboseLogs)
+                Debug.Log($"[MA Material Helper] MATCH: Looking for '{objectName}' (path: '{sourceRelativePath}', depth: {sourceDepth}, root: '{sourceRootName}') in '{root.name}'" +
+                    (nameTrimmer != null ? $" (ignoring '{string.Join("', '", nameTrimmer.Words)}': '{matchName}')" : ""));
 
             // Pre-compute relative paths for all renderer transforms to avoid repeated hierarchy walks
             var allTransforms = root.GetComponentsInChildren<Transform>(true);
@@ -73,14 +111,28 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
                 .Where(t => t.GetComponent<Renderer>() != null)
                 .Where(t => string.IsNullOrEmpty(sourceRendererType) ||
                             t.GetComponent<Renderer>()?.GetType().Name == sourceRendererType)
-                .Select(t => (transform: t, path: GetRelativePathFromRoot(t, root)))
+                .Select(t => (transform: t, name: t.name, path: GetRelativePathFromRoot(t, root)))
                 .Where(c => matchedTargets == null || !matchedTargets.Contains(c.transform))
                 .ToList();
-            if (MAMaterialHelperDebug.VerboseMatchingLogs)
+            if (VerboseLogs)
                 Debug.Log($"[MA Material Helper] MATCH: Objects with Renderer: {candidates.Count}" +
                     (matchedTargets != null ? $" (excluded {matchedTargets.Count} already matched)" : ""));
 
-            var result = TryMatch(candidates, objectName, sourceRelativePath, sourceDepth, sourceRootName);
+            (Transform transform, string name, string path) result;
+            if (nameTrimmer == null)
+            {
+                result = TryMatch(candidates, objectName, sourceRelativePath, sourceDepth, sourceRootName, allowFuzzy: true);
+            }
+            else
+            {
+                result = TryMatch(candidates, objectName, sourceRelativePath, sourceDepth, sourceRootName, allowFuzzy: false);
+                if (result.transform == null)
+                {
+                    if (VerboseLogs)
+                        Debug.Log($"[MA Material Helper] MATCH: No identical name; comparing '{matchName}' with the ignored words removed");
+                    result = TryMatch(TrimCandidates(candidates, nameTrimmer), matchName, matchPath, sourceDepth, matchRootName, allowFuzzy: true);
+                }
+            }
 
             if (result.transform != null)
             {
@@ -97,26 +149,27 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
                 var crossTypeCandidates = allTransforms
                     .Where(t => t.GetComponent<Renderer>() != null)
                     .Where(t => t.GetComponent<Renderer>().GetType().Name != sourceRendererType)
-                    .Select(t => (transform: t, path: GetRelativePathFromRoot(t, root)))
+                    .Select(t => (transform: t, name: t.name, path: GetRelativePathFromRoot(t, root)))
                     .Where(c => matchedTargets == null || !matchedTargets.Contains(c.transform))
                     .ToList();
+                if (nameTrimmer != null) crossTypeCandidates = TrimCandidates(crossTypeCandidates, nameTrimmer);
 
                 if (crossTypeCandidates.Count > 0)
                 {
-                    string normalizedSource = NormalizeName(objectName);
+                    string normalizedSource = NormalizeName(matchName);
                     var p5CrossType = crossTypeCandidates
                         .Where(c =>
                         {
-                            string normalizedCandidate = NormalizeName(c.transform.name);
+                            string normalizedCandidate = NormalizeName(c.name);
                             return string.Equals(normalizedSource, normalizedCandidate, StringComparison.OrdinalIgnoreCase) ||
-                                   HasCommonBaseName(c.transform.name, objectName, EligibilityMinTokenLength);
+                                   HasCommonBaseName(c.name, matchName, EligibilityMinTokenLength);
                         })
                         .ToList();
 
                     if (p5CrossType.Count > 0)
                     {
-                        var selected = SelectBestFuzzyCandidate(p5CrossType, objectName, sourceRelativePath, sourceDepth, sourceRootName);
-                        if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                        var selected = SelectBestFuzzyCandidate(p5CrossType, matchName, matchPath, sourceDepth, matchRootName);
+                        if (VerboseLogs)
                             Debug.Log($"[MA Material Helper] MATCH: P5 - Fuzzy (cross-type): '{selected.transform.name}' at '{GetFullPath(selected.transform)}'");
                         matchedTargets?.Add(selected.transform);
                         return selected.transform;
@@ -130,35 +183,37 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
                 .ToArray();
             if (excludedNoRenderer.Length > 0)
             {
-                Debug.LogWarning($"[MA Material Helper] MATCH: Found {excludedNoRenderer.Length} matching objects without Renderer (excluded):");
-                if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                if (_muteDepth == 0) Debug.LogWarning($"[MA Material Helper] MATCH: Found {excludedNoRenderer.Length} matching objects without Renderer (excluded):");
+                if (VerboseLogs)
                 {
                     foreach (var excluded in excludedNoRenderer.Take(5))
                         Debug.LogWarning($"[MA Material Helper] MATCH:   - '{excluded.name}' at '{GetFullPath(excluded)}'");
                 }
             }
 
-            Debug.Log($"[MA Material Helper] MATCH: No match found for '{objectName}'");
+            if (_muteDepth == 0) Debug.Log($"[MA Material Helper] MATCH: No match found for '{objectName}'");
             return null;
         }
 
         /// <summary>
         /// Tries to find a matching target using 5 priority levels.
-        /// Candidates are (Transform, precomputed relative path) tuples.
-        /// Returns the matched tuple or a default (null, null) if no match found.
+        /// Candidates are (Transform, name, relative path) tuples; the tiers compare the name and path
+        /// given there, which may be trimmed (see <see cref="TrimCandidates"/>).
+        /// Returns the matched tuple or a default (null, null, null) if no match found.
         /// </summary>
-        private static (Transform transform, string path) TryMatch(
-            List<(Transform transform, string path)> candidates,
-            string objectName, string sourceRelativePath, int sourceDepth, string sourceRootName)
+        /// <param name="allowFuzzy">False to stop after the exact tiers (P1-P4).</param>
+        private static (Transform transform, string name, string path) TryMatch(
+            List<(Transform transform, string name, string path)> candidates,
+            string objectName, string sourceRelativePath, int sourceDepth, string sourceRootName, bool allowFuzzy)
         {
             // P1: Exact relative path AND exact name match
             var p1 = candidates
-                .Where(c => c.path == sourceRelativePath && c.transform.name == objectName)
+                .Where(c => c.path == sourceRelativePath && c.name == objectName)
                 .ToList();
             if (p1.Count > 0)
             {
                 var selected = SelectBestCandidate(p1, sourceRelativePath, sourceDepth, sourceRootName);
-                if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                if (VerboseLogs)
                     Debug.Log($"[MA Material Helper] MATCH: P1 - Exact path: '{selected.transform.name}' at '{GetFullPath(selected.transform)}'");
                 return selected;
             }
@@ -168,38 +223,40 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
                 .Where(c =>
                 {
                     int depth = string.IsNullOrEmpty(c.path) ? 0 : c.path.Split('/').Length;
-                    return depth == sourceDepth && c.transform.name == objectName;
+                    return depth == sourceDepth && c.name == objectName;
                 })
                 .ToList();
             if (p2.Count > 0)
             {
                 var selected = SelectBestCandidate(p2, sourceRelativePath, sourceDepth, sourceRootName);
-                if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                if (VerboseLogs)
                     Debug.Log($"[MA Material Helper] MATCH: P2 - Depth+name: '{selected.transform.name}' at '{GetFullPath(selected.transform)}'");
                 return selected;
             }
 
             // P3: Exact name match (any depth)
-            var p3 = candidates.Where(c => c.transform.name == objectName).ToList();
+            var p3 = candidates.Where(c => c.name == objectName).ToList();
             if (p3.Count > 0)
             {
                 var selected = SelectBestCandidate(p3, sourceRelativePath, sourceDepth, sourceRootName);
-                if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                if (VerboseLogs)
                     Debug.Log($"[MA Material Helper] MATCH: P3 - Name: '{selected.transform.name}' at '{GetFullPath(selected.transform)}'");
                 return selected;
             }
 
             // P4: Case-insensitive name match
             var p4 = candidates
-                .Where(c => string.Equals(c.transform.name, objectName, StringComparison.OrdinalIgnoreCase))
+                .Where(c => string.Equals(c.name, objectName, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             if (p4.Count > 0)
             {
                 var selected = SelectBestCandidate(p4, sourceRelativePath, sourceDepth, sourceRootName);
-                if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                if (VerboseLogs)
                     Debug.Log($"[MA Material Helper] MATCH: P4 - Case-insensitive: '{selected.transform.name}' at '{GetFullPath(selected.transform)}'");
                 return selected;
             }
+
+            if (!allowFuzzy) return (null, null, null);
 
             // P5: Similar name match (scored)
             // Eligibility: NormalizeName match OR HasCommonBaseName(minToken=3)
@@ -207,20 +264,29 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
             var p5 = candidates
                 .Where(c =>
                 {
-                    string normalizedCandidate = NormalizeName(c.transform.name);
+                    string normalizedCandidate = NormalizeName(c.name);
                     return string.Equals(normalizedSource, normalizedCandidate, StringComparison.OrdinalIgnoreCase) ||
-                           HasCommonBaseName(c.transform.name, objectName, EligibilityMinTokenLength);
+                           HasCommonBaseName(c.name, objectName, EligibilityMinTokenLength);
                 })
                 .ToList();
             if (p5.Count > 0)
             {
                 var selected = SelectBestFuzzyCandidate(p5, objectName, sourceRelativePath, sourceDepth, sourceRootName);
-                if (MAMaterialHelperDebug.VerboseMatchingLogs)
+                if (VerboseLogs)
                     Debug.Log($"[MA Material Helper] MATCH: P5 - Fuzzy: '{selected.transform.name}' at '{GetFullPath(selected.transform)}'");
                 return selected;
             }
 
-            return (null, null);
+            return (null, null, null);
+        }
+
+        /// <summary>The candidates with the ignored words removed from their names and path segments.</summary>
+        private static List<(Transform transform, string name, string path)> TrimCandidates(
+            List<(Transform transform, string name, string path)> candidates, NameAffixTrimmer nameTrimmer)
+        {
+            return candidates
+                .Select(c => (c.transform, nameTrimmer.Trim(c.name), nameTrimmer.TrimPath(c.path)))
+                .ToList();
         }
 
         #region Candidate Selection
@@ -229,8 +295,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
         /// Selects the best candidate from multiple matches for P1-P4 tiers using path segment scoring,
         /// ancestor context, depth proximity, and Levenshtein distance on full paths.
         /// </summary>
-        private static (Transform transform, string path) SelectBestCandidate(
-            List<(Transform transform, string path)> candidates,
+        private static (Transform transform, string name, string path) SelectBestCandidate(
+            List<(Transform transform, string name, string path)> candidates,
             string sourceRelativePath,
             int sourceDepth,
             string sourceRootName)
@@ -255,8 +321,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
         /// Score: NameScore + PathSegmentScore + AncestorContextScore.
         /// Tiebreakers: highest score, then depth proximity, then Levenshtein distance.
         /// </summary>
-        private static (Transform transform, string path) SelectBestFuzzyCandidate(
-            List<(Transform transform, string path)> candidates,
+        private static (Transform transform, string name, string path) SelectBestFuzzyCandidate(
+            List<(Transform transform, string name, string path)> candidates,
             string objectName,
             string sourceRelativePath,
             int sourceDepth,
@@ -269,7 +335,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.Common
             return candidates
                 .OrderByDescending(c =>
                 {
-                    string normalizedCandidate = NormalizeName(c.transform.name);
+                    string normalizedCandidate = NormalizeName(c.name);
                     float nameScore = string.Equals(normalizedSource, normalizedCandidate, StringComparison.OrdinalIgnoreCase)
                         ? NormalizedNameScore
                         : FuzzyNameScore;

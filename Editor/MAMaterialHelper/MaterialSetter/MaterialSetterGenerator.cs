@@ -124,11 +124,13 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSetter
         /// command and Color Menu Creator.
         /// </summary>
         /// <param name="matchCount">Number of material slots set; 0 when nothing in the group matched.</param>
+        /// <param name="nameTrimmer">Words to ignore in object names when matching (Color Menu Creator); null for none.</param>
         internal static GameObject CreateColorVariation(Transform colorMenu, string colorName, int colorNumber,
-            GameObject targetRoot, string parameterName, List<MaterialSetupData> group, bool skipUnchanged, out int matchCount)
+            GameObject targetRoot, string parameterName, List<MaterialSetupData> group, bool skipUnchanged, out int matchCount,
+            NameAffixTrimmer nameTrimmer = null)
         {
             var colorVariation = ModularAvatarIntegration.CreateMenuToggleVariation(colorMenu, colorName, colorNumber, targetRoot.name, parameterName);
-            matchCount = SetupMaterialSettersForGroup(colorVariation, targetRoot, group, skipUnchanged);
+            matchCount = SetupMaterialSettersForGroup(colorVariation, targetRoot, group, skipUnchanged, nameTrimmer);
             return colorVariation;
         }
 
@@ -137,7 +139,8 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSetter
         /// <summary>
         /// Sets up material setters for a specific group
         /// </summary>
-        private static int SetupMaterialSettersForGroup(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group, bool skipUnchanged)
+        private static int SetupMaterialSettersForGroup(GameObject colorVariation, GameObject targetRoot, List<MaterialSetupData> group, bool skipUnchanged,
+            NameAffixTrimmer nameTrimmer)
         {
             int totalMatchCount = 0;
             var matchedTargets = new HashSet<Transform>();
@@ -146,7 +149,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.MaterialSetter
             foreach (var sourceSetup in group)
             {
                 // Try to find matching object in target
-                var matchedTransform = ObjectMatcher.FindMatchingObject(targetRoot.transform, sourceSetup.objectName, sourceSetup.relativePath, sourceSetup.hierarchyDepth, sourceSetup.rootObjectName, matchedTargets, sourceSetup.rendererType);
+                var matchedTransform = ObjectMatcher.FindMatchingObject(targetRoot.transform, sourceSetup.objectName, sourceSetup.relativePath, sourceSetup.hierarchyDepth, sourceSetup.rootObjectName, matchedTargets, sourceSetup.rendererType, nameTrimmer);
                 if (matchedTransform == null)
                 {
                     Debug.LogWarning($"[MA Material Helper] Could not find match for '{sourceSetup.objectName}'");
