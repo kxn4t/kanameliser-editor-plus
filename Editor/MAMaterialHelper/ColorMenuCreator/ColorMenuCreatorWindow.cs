@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Kanameliser.Editor.MAMaterialHelper.Common;
 using Kanameliser.EditorPlus;
-using nadena.dev.ndmf.runtime;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+#if NDMF_INSTALLED
+using nadena.dev.ndmf.runtime;
+#endif
 
 namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
 {
@@ -333,12 +335,26 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
             return PrefabUtility.GetNearestPrefabInstanceRoot(selected);
         }
 
+        /// <summary>
+        /// The avatar <paramref name="transform"/> sits in, or null. NDMF decides when it is installed. Without it
+        /// (a world project, for one) the window cannot be opened, as its menu items need Modular Avatar, but the
+        /// code still has to compile, so the VRChat avatar descriptor alone tells there.
+        /// </summary>
+        private static Transform FindAvatarInParents(Transform transform)
+        {
+#if NDMF_INSTALLED
+            return RuntimeUtil.FindAvatarInParents(transform);
+#else
+            return Kanameliser.EditorPlus.ComponentCopier.AvatarRoots.Find(transform);
+#endif
+        }
+
         /// <summary>A base must be in an avatar, where Modular Avatar can build its menu.</summary>
         private static bool IsValidBase(GameObject root, out string messageKey)
         {
             messageKey = null;
             if (root == null || EditorUtility.IsPersistent(root)) return false;
-            if (RuntimeUtil.FindAvatarInParents(root.transform) == null)
+            if (FindAvatarInParents(root.transform) == null)
             {
                 messageKey = "colorMenuCreator.base.notInAvatar";
                 return false;

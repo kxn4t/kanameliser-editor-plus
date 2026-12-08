@@ -12,6 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **MA Material Helper** — Projects without NDMF (Non-Destructive Modular Framework), such as world projects, no longer fail to compile with an error in Color Menu Creator (since 1.4.0).
+
+---
+
+### 修正
+
+- **MA Material Helper** — ワールド用など NDMF（Non-Destructive Modular Framework）が入っていないプロジェクトで、Color Menu Creator がコンパイルエラーになっていた問題を修正しました（1.4.0 から）。
+
 ## [1.4.1] - 2026-12-08
 
 ### Added
