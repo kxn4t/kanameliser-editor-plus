@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Kanameliser.Editor.MAMaterialHelper.Common;
 using Kanameliser.EditorPlus;
-using nadena.dev.ndmf.runtime;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -339,7 +338,7 @@ namespace Kanameliser.Editor.MAMaterialHelper.ColorMenuCreator
         private void RefreshSceneSourceNote()
         {
             var inAvatar = _entries
-                .Where(e => e.IsSceneObject && RuntimeUtil.FindAvatarInParents(e.prefab.transform) != null)
+                .Where(e => e.IsSceneObject && FindAvatarInParents(e.prefab.transform) != null)
                 .Select(e => e.prefab.name)
                 .ToList();
             if (inAvatar.Count > 0) ShowWarningBox(_sceneSourceNote, "colorMenuCreator.colors.sceneInAvatar", string.Join(", ", inAvatar));
